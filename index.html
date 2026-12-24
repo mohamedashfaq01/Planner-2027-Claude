@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>My 2027</title>
+  <meta name="description" content="A calm personal planner for 2027.">
+  <meta name="theme-color" content="#2f1445">
+  <meta name="apple-mobile-web-app-title" content="My 2027">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-now="3">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="app">
+    <aside id="side" class="glass pattern">
+      <div id="brand"></div>
+      <nav aria-label="Main"></nav>
+      <a id="settings-link" href="#settings"></a>
+    </aside>
+    <div>
+      <div id="notices" role="status"></div>
+      <main></main>
+    </div>
+  </div>
+  <noscript>The planner needs JavaScript to run. Please turn it on and reload.</noscript>
+</body>
+</html>

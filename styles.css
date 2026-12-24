@@ -1,0 +1,291 @@
+/* My 2027 Life Planner. The reasons behind these choices are in DESIGN.md. */
+
+@font-face {
+  font-family: "Reem Kufi";
+  src: url("fonts/reem-kufi.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("fonts/hanken-grotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ---------- The sky: one base color and three glows, chosen by the current prayer ---------- */
+
+/* Registered as colors, so the sky can fade from one prayer to the next. */
+@property --base { syntax: "<color>"; inherits: true; initial-value: #0c1546; }
+@property --glow-1 { syntax: "<color>"; inherits: true; initial-value: #3f5fe0; }
+@property --glow-2 { syntax: "<color>"; inherits: true; initial-value: #1b8f96; }
+@property --glow-3 { syntax: "<color>"; inherits: true; initial-value: #6b4fd0; }
+
+body[data-now="0"] { --base: #1a1c52; --glow-1: #6377dd; --glow-2: #b8688c; --glow-3: #4650bd; } /* Fajr */
+body[data-now="1"] { --base: #07344f; --glow-1: #2a93b8; --glow-2: #2a6fc4; --glow-3: #2b9a8c; } /* Dhuhr */
+body[data-now="2"] { --base: #3a1f45; --glow-1: #bd6a4a; --glow-2: #a8485f; --glow-3: #5a49ad; } /* Asr */
+body[data-now="3"] { --base: #2f1445; --glow-1: #bd5450; --glow-2: #93357a; --glow-3: #4d45b5; } /* Maghrib */
+body[data-now="4"] { --base: #0c1546; --glow-1: #3f5fe0; --glow-2: #1b8f96; --glow-3: #6b4fd0; } /* Isha */
+
+:root {
+  --ink: #fff;
+  --muted: #d5dcf7;
+  --gold: #ffd98c;
+  --deep: #0c1546;
+  --line: rgb(255 255 255 / 0.26);
+  --radius: 26px;
+  --heading: "Reem Kufi", "Hanken Grotesk", sans-serif;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M14 14h68v68H14zM48 0l48 48-48 48L0 48z'/%3E%3C/svg%3E");
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.15) 0 0), /* keeps text readable over the brightest glow */
+    radial-gradient(60vw 70vh at 12% 8%, var(--glow-1), transparent 70%),
+    radial-gradient(55vw 65vh at 92% 22%, var(--glow-3), transparent 70%),
+    radial-gradient(70vw 60vh at 62% 108%, var(--glow-2), transparent 70%),
+    var(--base);
+}
+
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background: var(--pattern) center / 112px;
+}
+
+/* ---------- Foundations ---------- */
+
+*, ::before, ::after { box-sizing: border-box; }
+* { margin: 0; }
+html { height: 100%; -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100%;
+  color: var(--ink);
+  background: var(--base);
+  font: 16px/1.5 "Hanken Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: --base 1.2s, --glow-1 1.2s, --glow-2 1.2s, --glow-3 1.2s;
+}
+
+h1, h2 { font-family: var(--heading); font-weight: 600; line-height: 1.12; word-spacing: 0.12em; }
+h1 { font-size: clamp(30px, 3.6vw, 46px); }
+h1:focus { outline: none; } /* receives focus on every page change, for screen readers */
+h2 { font-size: 22px; }
+a { color: inherit; }
+button { border: 0; padding: 0; color: inherit; background: none; font: inherit; cursor: pointer; touch-action: manipulation; }
+button:disabled { opacity: 0.5; cursor: default; }
+canvas, svg { display: block; }
+ul { padding: 0; list-style: none; }
+[hidden] { display: none; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.muted { color: var(--muted); }
+
+/* ---------- Page layout ---------- */
+
+.app {
+  display: grid;
+  grid-template-columns: 226px minmax(0, 1fr);
+  gap: 26px;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 26px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  min-height: 64px;
+  margin: 6px 4px 22px;
+}
+
+.head > :first-child { margin-right: auto; }
+
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.wide { grid-column: span 7; }
+.narrow { grid-column: span 5; }
+.stack { display: grid; gap: 14px; align-content: start; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Glass and buttons ---------- */
+
+.glass {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.17), rgb(255 255 255 / 0.07) 45%, rgb(255 255 255 / 0.05));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.38), 0 18px 40px -22px rgb(4 6 30 / 0.65);
+}
+
+/* A faint star pattern fading in from the top right corner. */
+.pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.13;
+  background: var(--pattern) right -20px top -20px / 92px;
+  -webkit-mask: linear-gradient(215deg, #000, transparent 46%);
+  mask: linear-gradient(215deg, #000, transparent 46%);
+  pointer-events: none;
+}
+
+.pattern > * { position: relative; }
+
+.button, .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 99px;
+  text-decoration: none;
+}
+
+.button {
+  color: var(--deep);
+  background: linear-gradient(#fff, #dfe5ff);
+  font-weight: 700;
+  box-shadow: 0 0 26px rgb(255 255 255 / 0.28);
+}
+
+.pill {
+  border: 1px solid var(--line);
+  background: rgb(255 255 255 / 0.12);
+  font-weight: 600;
+}
+
+.button:hover:enabled { box-shadow: 0 0 36px rgb(255 255 255 / 0.5); }
+.pill:hover { background: rgb(255 255 255 / 0.2); }
+.button:active, .pill:active { transform: scale(0.97); }
+
+/* ---------- Navigation: a side menu, or a bar at the bottom on smaller screens ---------- */
+
+#side {
+  position: sticky;
+  top: 26px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 52px);
+  padding: 20px 12px 14px;
+}
+
+#brand { display: flex; align-items: center; gap: 12px; padding: 2px 10px 18px; font: 600 18px/1.2 var(--heading); }
+#brand svg { width: 36px; height: 36px; fill: var(--gold); filter: drop-shadow(0 0 8px rgb(255 200 100 / 0.6)); }
+
+nav { display: grid; gap: 5px; }
+
+#side a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 10px;
+  border-radius: 99px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#side a svg, .gear svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#side a:hover { background: rgb(255 255 255 / 0.11); }
+
+.round { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgb(255 255 255 / 0.17); }
+
+nav [aria-current] { color: var(--deep); background: linear-gradient(#fff, #e2e7ff) !important; box-shadow: 0 0 26px rgb(255 255 255 / 0.35); }
+nav [aria-current] .round { color: var(--gold); background: var(--deep); }
+
+#settings-link { margin-top: auto; font-size: 14.5px; }
+#settings-link[aria-current] { background: rgb(255 255 255 / 0.17); }
+
+.gear { display: none; }
+
+/* ---------- Notices and dialogs ---------- */
+
+.notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 20px; padding: 14px 20px; }
+.notice p { flex: 1 1 260px; }
+
+dialog {
+  width: min(460px, calc(100vw - 32px));
+  margin: auto;
+  color: inherit;
+}
+
+dialog.glass { background: color-mix(in srgb, var(--base) 90%, #fff); }
+dialog p { margin: 12px 0 20px; }
+dialog::backdrop { background: rgb(6 6 26 / 0.62); }
+
+/* ---------- Illustrated scenes ---------- */
+
+.arch { display: block; aspect-ratio: 1.5; overflow: hidden; } /* player.js cuts it into a pointed arch */
+.arch canvas { width: 100%; height: 100%; }
+
+/* ---------- Home ---------- */
+
+.arcade { height: min(520px, 62vh); min-height: 380px; padding: 18px 14px 0; overflow: hidden; }
+.arcade canvas { width: 100%; height: 100%; }
+.arcade ul { position: absolute; inset: 0 14px; pointer-events: none; }
+.arcade li { position: absolute; bottom: 24px; text-align: center; font: 600 20px/1.2 var(--heading); text-shadow: 0 1px 8px #061029, 0 0 3px #061029; }
+
+.welcome { display: grid; gap: 8px; margin-top: 20px; }
+
+/* ---------- Tabs that are not built yet ---------- */
+
+.soon { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: 44px; padding: 28px; }
+.soon p { margin-top: 10px; font-size: 18px; }
+
+/* ---------- Smaller laptops, tablets and phones ---------- */
+
+@media (max-width: 1080px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(18px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(104px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+
+  #side {
+    position: fixed;
+    z-index: 9;
+    inset: auto max(10px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    height: auto;
+    padding: 6px;
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--base) 90%, #fff);
+  }
+
+  #brand, #settings-link { display: none !important; }
+  nav { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; }
+  #side nav a { flex-direction: column; justify-content: center; gap: 2px; min-height: 54px; padding: 5px 0; border-radius: 18px; font-size: 12px; }
+  .round, nav [aria-current] .round { width: 26px; height: 26px; color: inherit; background: none; }
+
+  .gear { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 50%; background: rgb(255 255 255 / 0.12); }
+}
+
+@media (max-width: 760px) {
+  .head { position: relative; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 0; margin-bottom: 16px; }
+  .gear { position: absolute; top: 0; right: 0; }
+  .glass { --radius: 22px; padding: 18px; }
+  .grid { gap: 14px; }
+  .wide, .narrow { grid-column: 1 / -1; }
+  .arcade { height: 330px; min-height: 0; padding: 12px 8px 0; }
+  .arcade ul { inset: 0 8px; }
+  .arcade li { bottom: 18px; font-size: 14.5px; }
+  .soon { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+
+@media (max-width: 350px) {
+  h1 { font-size: 26px; }
+  .arcade li { font-size: 12.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}

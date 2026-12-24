@@ -2,7 +2,7 @@
 
 A personal planner for one person, on phone and laptop, with an Islamic theme. Installable, works offline.
 
-**Status:** step 2 (Foundation) in progress, on the owner's computer only. Nothing is published.
+**Status:** step 2 (Foundation) is built on the owner's computer and waits for their try-out. Nothing is published.
 
 ## Read first
 
@@ -16,7 +16,9 @@ A personal planner for one person, on phone and laptop, with an Islamic theme. I
 
 HTML, CSS and vanilla JavaScript modules. No framework, no build step, no CDN at runtime. Local Storage first; sync comes later. Discuss any new technology with the owner before adding it.
 
-Tests: `node --test` (once app code exists).
+- `npm start`: open the app at http://localhost:4827
+- `npm test`: run the tests
+- `npm run stamp`: run after changing any app file, so devices notice the update
 
 ## Working with the owner
 

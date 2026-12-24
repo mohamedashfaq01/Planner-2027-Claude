@@ -31,3 +31,4 @@ Newest at the bottom. If a decision changes, add a new row that names the one it
 | 25 | 2026-12-25 | PROPOSED: seven tabs: Home, Today, Week, Habits, Goals, Year, Review. Habits stays, as in 9 | Food, Workouts, Life wheel and similar sections were left out to keep it simple |
 | 26 | 2026-12-25 | Updated plan approved, including proposals 23 to 25. Foundation is built on this computer only | Publishing needs a separate OK |
 | 27 | 2026-12-25 | Each record is saved under its own Local Storage key | Two open tabs cannot overwrite each other, and damage stays contained |
+| 28 | 2026-12-25 | A restore first saves the current planner to a file, then replaces it | Choosing the wrong backup must never cost anything |
