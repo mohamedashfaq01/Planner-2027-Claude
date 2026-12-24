@@ -17,6 +17,7 @@ My 2027 Life Planner is a personal planner for one person. It runs in the browse
 | How the app is put together | [technical/architecture.md](technical/architecture.md) | 6 min |
 | How each feature works | [technical/features.md](technical/features.md) | 6 min |
 | What went wrong and how it was solved | [technical/problems-and-solutions.md](technical/problems-and-solutions.md) | 6 min |
+| How to build this again with Claude Code | [BUILD-PROMPT.md](BUILD-PROMPT.md) | 10 min |
 | Why a choice was made | [DECISIONS.md](DECISIONS.md) | as needed |
 | What the app should do | [designs/life-planner-2027.md](designs/life-planner-2027.md) | 5 min |
 | What comes next | [plans/implementation-plan.md](plans/implementation-plan.md) | as needed |
