@@ -4,6 +4,8 @@ import { icons, star } from "../icons.js";
 import { localDate } from "../rules.js";
 import { hijriRange } from "../prayer.js";
 import { addHabit, COLORS, daysFrom, editHabit, habitsIn, isDone, mark, monthPercent, removeHabit } from "../habits.js";
+import { habitIdeas } from "../ideas.js";
+import { isEcho } from "./parts.js";
 
 const LINES = 6; // a short list still looks like a page to fill in
 const monthName = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" });
@@ -17,14 +19,15 @@ function daysOf(name) {
   return Array.from({ length: new Date(year, number, 0).getDate() }, (_, i) => new Date(year, number - 1, i + 1));
 }
 
-function grid(list, days, today) {
+function grid(list, ideas, days, today) {
   const now = date => localDate(date) === today && "now";
   const blanks = Array.from({ length: Math.max(1, LINES - list.length) });
   return html`
     <div class="names">
       <p class="muted">Daily</p>
-      ${list.map(habit => html`<button data-edit="${habit.id}" data-color="${habit.color}" >${star}<span>${habit.name}</span><em></em></button>`)}
+      ${list.map(habit => html`<button data-edit="${habit.id}" data-color="${habit.color}">${star}<span>${habit.name}</span><em></em></button>`)}
       <button data-add>${icons.plus}<span>Add a habit</span></button>
+      ${ideas.map(idea => html`<button class="idea" data-idea="${idea}" aria-label="Add the habit ${idea}">${icons.plus}<span>${idea}</span><em>Idea</em></button>`)}
     </div>
     <div class="month">
       <div class="days" aria-hidden="true">${days.map(date => html`<span class="${now(date)} ${date.getDay() === 5 && "friday"}"><small>${weekday.format(date)[0]}<b>${weekday.format(date).slice(1)}</b></small>${date.getDate()}</span>`)}</div>
@@ -38,7 +41,8 @@ function grid(list, days, today) {
 /** Bring the page up to date. The grid is rebuilt only when habits or the month changed, so a tap never loses its place. */
 function draw(root, { store, today }) {
   const list = habitsIn(store, month), days = daysOf(month), tracker = root.querySelector(".tracker");
-  const next = String(grid(list, days, localDate(today)));
+  const ideas = month === localDate(today).slice(0, 7) ? habitIdeas(store) : []; // examples are for now, not for looking back
+  const next = String(grid(list, ideas, days, localDate(today)));
   if (next !== drawn) {
     const scrolled = tracker.querySelector(".month")?.scrollLeft;
     tracker.innerHTML = drawn = next;
@@ -143,7 +147,11 @@ export const habits = {
 
     tracker.onclick = event => {
       const button = event.target.closest(".names button");
-      if (button) edit(store.get("habits", button.dataset.edit ?? ""));
+      if (isEcho(event, button) || !button) return;
+      if (!("idea" in button.dataset)) return edit(store.get("habits", button.dataset.edit ?? ""));
+      let added;
+      const color = COLORS[store.all("habits").length % COLORS.length];
+      if (save(() => { added = addHabit(store, { name: button.dataset.idea, color }, month, localDate(context.today)); })) tracker.querySelector(`[data-edit="${added.id}"]`).focus();
     };
 
     function edit(chosen) {

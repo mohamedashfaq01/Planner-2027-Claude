@@ -101,6 +101,7 @@ Reem Kufi for headings and large glowing numbers, Hanken Grotesk for everything 
 - **Five arches** (Home): one per prayer, each with its own sky. Marking a prayer lights its lantern.
 - **Scene:** one drawing function that takes progress from 0 to 1, framed in a pointed arch.
 - **Check row:** an eight-point star that turns gold and rotates when done.
+- **Examples:** up to three in an empty section, with dashed outlines or a plus sign so they never look like saved items.
 - **Habits grid:** each habit is a string of beads, one per day, under a row of small arches. A done day is a solid glowing bead and an open day is a ring, so it never depends on color alone. Fridays are gold and today's arch is lit. On touch screens the days slide sideways inside the panel and open at today.
 - **Year wall:** 365 tiles. A fuller day is more ornate, so strength never depends on color alone.
 - **Tap areas** are at least 44px on touch screens. With a mouse, the habit beads may be 24px across.
@@ -110,6 +111,7 @@ Reem Kufi for headings and large glowing numbers, Hanken Grotesk for everything 
 
 - Sky color changes over about a second. Scenes ease toward their new progress.
 - Scenes at rest redraw only a few times a second, to save battery.
+- The greeting's smiling star pops in, hops once, then tilts and blinks for half a minute before resting. A tap makes it hop again. It is the only character in the app.
 - With reduced motion turned on, changes are immediate and scenes stay still.
 
 ## Respect
@@ -122,5 +124,5 @@ Reem Kufi for headings and large glowing numbers, Hanken Grotesk for everything 
 
 - Do let one large scene lead each screen.
 - Do keep words plain, warm and short.
-- Don't add emoji, confetti, badges or streak warnings.
+- Don't add emoji (the smiling star is drawn in the app's own style), confetti, badges or streak warnings.
 - Don't fill a screen with identical cards.

@@ -90,6 +90,16 @@ What went wrong or could have gone wrong while building, and what was done. Most
 - **Solution:** put the list inside the `html` template, which joins it without commas.
 - **Where:** `js/views/home.js`
 
+### A double-click on an example marked the habit as done
+- **Problem:** the first click added the habit, and its button moved into the same spot. The second click then landed on it and marked today.
+- **Solution:** the rest of a double-click on an example is ignored, wherever it lands.
+- **Where:** `isEcho` in `js/views/parts.js`
+
+### The smiling star hopped only once
+- **Problem:** CSS doesn't restart an animation when only its timing changes and the name stays the same. The second tap did nothing.
+- **Solution:** a class switches the hop on, and it is removed when the hop ends. The next tap can then start it again.
+- **Where:** `onanimationend` in `js/views/home.js`
+
 ## Offline use
 
 ### Changes didn't reach the device

@@ -1,16 +1,19 @@
 import { html } from "../html.js";
-import { icons } from "../icons.js";
+import { icons, smiley } from "../icons.js";
 import { isBackupDue, localDate } from "../rules.js";
 import { countItems } from "../backup.js";
 import { hijri, isPrayed, PRAYERS, prayerNow, togglePrayer } from "../prayer.js";
 import { quotesFor } from "../quotes.js";
-import { tasksOn, toggleTask } from "../tasks.js";
+import { topIdeas } from "../ideas.js";
+import { addTask, tasksOn, toggleTask } from "../tasks.js";
 import { S } from "../scenes/index.js";
 import { aim, play } from "../scenes/player.js";
-import { checkButton, fill, prayerNote, press, showDate, showTime } from "./parts.js";
+import { checkButton, fill, ideaRows, isEcho, prayerNote, press, showDate, showTime } from "./parts.js";
 
 const lines = text => text.split("\n").map((line, i) => html`${i > 0 && html`<br>`}${line}`);
 const arabicSize = text => text.length > 110 ? "long" : text.length > 60 && "medium";
+
+const OWNER = "Ashfaq";
 
 let more = 0; // how many times "Another three" was pressed
 
@@ -54,10 +57,11 @@ function draw(root, { store, today }) {
   const note = prayerNote(state, today);
   fill(find("note"), html`${note && html`<p class="muted">${note}</p>`}${!store.get("settings", "prayer") && html`<p><a class="pill" href="#settings">Choose your city to see prayer times</a></p>`}`);
 
-  const open = others.filter(task => !task.doneOn).length;
+  const ideas = topIdeas(store), open = others.filter(task => !task.doneOn).length;
   fill(find("top"), html`
     <h2>Three things that matter</h2>
     ${top.length ? html`<div class="checks">${top.map(task => checkButton(task, date))}</div>` : html`<p class="muted">What would make today a good day? Choose up to three things.</p>`}
+    ${ideas.length > 0 && html`<div class="checks">${ideaRows(ideas)}</div>`}
     <a class="pill" href="#today" data-key="open">${top.length || open ? `Open Today${open ? `, ${open} more` : ""}` : "Plan today"}</a>`);
   press(find("top"), id => Boolean(store.get("tasks", id)?.doneOn));
 
@@ -71,7 +75,7 @@ export const home = {
 
   render: () => html`
     <header class="head">
-      <div><p class="muted" data-date></p><h1 tabindex="-1">Assalamu alaikum</h1></div>
+      <div><p class="muted" data-date></p><h1 tabindex="-1">Assalamu alaikum, <span class="owner">${OWNER} ${smiley}</span></h1></div>
       <p class="muted" data-hijri></p>
       <a class="gear circle" href="#settings" aria-label="Backup and settings">${icons.settings}</a>
     </header>
@@ -94,11 +98,22 @@ export const home = {
     }, archState(root, store, prayerNow(store, context.today)));
     draw(root, context);
 
+    const face = root.querySelector(".smiley");
+    face.onclick = () => face.classList.add("happy");
+    face.onanimationend = event => {
+      if (event.animationName === "arrive") face.classList.add("happy");
+      if (event.animationName === "hop") face.classList.remove("happy");
+    };
+
     root.querySelector(".grid").onclick = event => {
       const button = event.target.closest("button"), today = context.today;
-      if (!button) return;
+      if (isEcho(event, button) || !button) return;
       if (button.closest("[data-prayers]")) save(() => togglePrayer(store, prayers.dataset.day, Number(button.dataset.key)));
       else if ("task" in button.dataset) save(() => toggleTask(store, button.dataset.key, localDate(today)));
+      else if ("idea" in button.dataset) {
+        let added;
+        if (save(() => { added = addTask(store, { title: button.dataset.idea, top: true, plannedOn: localDate(today) }); })) root.querySelector(`[data-key="${added.id}"]`)?.focus();
+      }
       else if ("more" in button.dataset) { more++; draw(root, context); }
     };
   },

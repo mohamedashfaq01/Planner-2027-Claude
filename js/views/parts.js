@@ -1,6 +1,6 @@
 // Pieces shared by Home and Today.
 import { html } from "../html.js";
-import { star } from "../icons.js";
+import { icons, star } from "../icons.js";
 import { addDays, localDate } from "../rules.js";
 import { isCarriedOver } from "../tasks.js";
 
@@ -35,6 +35,18 @@ export function press(section, isOn) {
 }
 
 export const checkButton = (task, today) => html`<button class="check" data-task data-key="${task.id}" aria-pressed="false">${star}<span>${task.title}${isCarriedOver(task, today) && html`<small>From ${since(task.plannedOn, today)}</small>`}</span></button>`;
+
+/** Three examples at most, ready to tap. */
+export const ideaRows = ideas => ideas.length > 0 && html`<p class="muted small">Need an idea? Tap one to add it.</p>${ideas.map(idea => html`<button class="check empty" data-idea="${idea}" data-key="${idea}" aria-label="Add ${idea}">${icons.plus}<span>${idea}</span></button>`)}`;
+
+let ideaTapped = false;
+
+/** Is this the second half of a double-click on an example? By then another button may have moved into its place. */
+export function isEcho(event, button) {
+  if (event.detail > 1 && ideaTapped) return true;
+  ideaTapped = button !== null && "idea" in button.dataset;
+  return false;
+}
 
 const since = (date, today) => date === addDays(today, -1) ? "yesterday" : date > addDays(today, -7) ? weekday.format(noon(date)) : showDate(date);
 

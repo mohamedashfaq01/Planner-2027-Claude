@@ -23,6 +23,18 @@ WHERE done_on = :today
 
 **Three things that matter:** a task can be marked `top`. Each day has room for three. When a day is full, the star can't be chosen.
 
+## Examples in empty sections
+
+File: `js/ideas.js`
+
+A new planner shows three examples in each empty section: the top three, other tasks and habits. Tapping one adds it as a real task or habit.
+
+- The examples are **not saved data**. They are a fixed list in the code, so they never affect percentages or backups.
+- The number shown is 3 minus what you already have in that section. After three of your own, they are gone.
+- Prayers and other worship are never suggested as habits, because habits show a percentage.
+
+Goals, Week and Review show three examples too, only to read, until those screens are built.
+
 ## Prayer times
 
 Files: `js/prayer.js`, `js/cities.js`, `js/views/prayer-settings.js`

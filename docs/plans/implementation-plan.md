@@ -37,6 +37,7 @@ js/html.js       page content; typed text is always shown as text
 js/install.js    installing, offline use and updates
 tools/stamp.js   lists the app files in sw.js; run after any change
 js/prayer.js     prayer times and Hijri date
+js/ideas.js      examples for empty sections
 js/tasks.js      today's tasks, the top three, carried-over tasks
 js/quotes.js     the three daily quotes
 js/cities.js     cities to choose from

@@ -21,3 +21,6 @@ export const icons = {
 };
 
 export const lantern = html`<svg class="lantern" viewBox="0 0 40 60" aria-hidden="true"><path d="M20 1v5M20 6a2.6 2.6 0 1 0 .01 0M10.5 21c0-5 6.5-5.5 9.5-10 3 4.5 9.5 5 9.5 10zM9 21h22M10.5 21L6.5 35l5 13h17l5-13-4-14M11 48h18M15 48c.5 4 3 5 5 8 2-3 4.5-4 5-8"/><path class="pane" d="M14.5 44V31c0-3.5 3.5-4.5 5.5-7.5 2 3 5.5 4 5.5 7.5v13z"/><path class="flame" d="M20 30.5c3.6 4 4 6 4 7.5a4 4 0 0 1-8 0c0-1.5.4-3.5 4-7.5z"/></svg>`;
+
+/** The app's star with a happy face, for the greeting. */
+export const smiley = html`<svg class="smiley" viewBox="0 0 64 64" aria-hidden="true"><g class="sparks"><path d="M10 6v8M6 10h8"/><path d="M55 5v8M51 9h8"/><path d="M57 50v8M53 54h8"/><path d="M7 48v8M3 52h8"/></g><g class="hop"><polygon points="32.0 10.0 38.7 15.7 47.6 16.4 48.3 25.3 54.0 32.0 48.3 38.7 47.6 47.6 38.7 48.3 32.0 54.0 25.3 48.3 16.4 47.6 15.7 38.7 10.0 32.0 15.7 25.3 16.4 16.4 25.3 15.7"/><g class="eyes"><ellipse cx="25.5" cy="28.5" rx="2.6" ry="3.6"/><ellipse cx="38.5" cy="28.5" rx="2.6" ry="3.6"/></g><path class="cheeks" d="M20.5 35.5h.01M43.5 35.5h.01"/><path class="mouth" d="M24.5 35.5c1.5 9 13.5 9 15 0z"/></g></svg>`;

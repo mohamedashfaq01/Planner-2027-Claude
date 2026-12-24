@@ -1,12 +1,13 @@
 import { html } from "../html.js";
 import { icons, lantern, star } from "../icons.js";
 import { addDays, localDate } from "../rules.js";
-import { habitsIn, isDone, mark } from "../habits.js";
+import { addHabit, COLORS, habitsIn, isDone, mark } from "../habits.js";
 import { hijri, isPrayed, PRAYERS, prayerNow, togglePrayer } from "../prayer.js";
 import { addTask, changeTask, hasRoom, TOP, tasksOn, toggleTask } from "../tasks.js";
+import { habitIdeas, taskIdeas, topIdeas } from "../ideas.js";
 import { S } from "../scenes/index.js";
 import { aim, play } from "../scenes/player.js";
-import { checkButton, fill, prayerNote, press, showDate, showTime } from "./parts.js";
+import { checkButton, fill, ideaRows, isEcho, prayerNote, press, showDate, showTime } from "./parts.js";
 
 const row = (task, date) => html`<div class="row">${checkButton(task, date)}<button class="more" data-edit="${task.id}" data-key="edit-${task.id}" aria-label="Change ${task.title}">${icons.more}</button></div>`;
 
@@ -16,6 +17,7 @@ const share = top => top.filter(task => task.doneOn).length / TOP;
 function draw(root, { store, today }) {
   const find = name => root.querySelector(`[data-${name}]`);
   const date = localDate(today), state = prayerNow(store, today), { top, others, later } = tasksOn(store, date);
+  const ideas = { top: topIdeas(store), tasks: taskIdeas(store), habits: habitIdeas(store) };
   find("date").textContent = showDate(date);
   find("hijri").textContent = hijri(store, today);
 
@@ -24,8 +26,8 @@ function draw(root, { store, today }) {
   fill(find("prayers"), html`${PRAYERS.map((name, i) => html`<button data-key="${i}" aria-pressed="false" ${i === state.current && "aria-current=time"}>${lantern}<span><b>${name}</b><small>${state.times && showTime(state.times[i])}</small></span></button>`)}${note && html`<p class="muted">${note}</p>`}`);
   press(find("prayers"), i => isPrayed(store, state.date, i));
 
-  fill(find("top"), html`${top.map(task => row(task, date))}${top.length < TOP && html`<button class="check empty" data-new data-key="new">${icons.plus}<span>${top.length ? "Add another" : "Add something that matters"}</span></button>`}`);
-  fill(find("others"), html`${others.map(task => row(task, date))}`);
+  fill(find("top"), html`${top.map(task => row(task, date))}${top.length < TOP && html`<button class="check empty" data-new data-key="new">${icons.plus}<span>${ideas.top.length ? "Write your own" : top.length ? "Add another" : "Add something that matters"}</span></button>`}${ideaRows(ideas.top)}`);
+  fill(find("others"), html`${others.map(task => row(task, date))}${ideaRows(ideas.tasks)}`);
   for (const list of [find("top"), find("others")]) press(list, id => Boolean(store.get("tasks", id)?.doneOn));
   aim(root.querySelector("canvas"), share(top));
 
@@ -35,8 +37,8 @@ function draw(root, { store, today }) {
 
   const habits = habitsIn(store, date.slice(0, 7)).filter(habit => habit.startsOn <= date);
   find("habits").dataset.day = date;
-  find("habits").hidden = !habits.length;
-  fill(find("habits").querySelector("div"), html`${habits.map(habit => html`<button class="bead" data-habit data-key="${habit.id}" data-color="${habit.color}" aria-pressed="false"><i></i><span>${habit.name}</span></button>`)}`);
+  find("habits").hidden = !habits.length && !ideas.habits.length;
+  fill(find("habits").querySelector("div"), html`${habits.map(habit => html`<button class="bead" data-habit data-key="${habit.id}" data-color="${habit.color}" aria-pressed="false"><i></i><span>${habit.name}</span></button>`)}${ideas.habits.map(idea => html`<button class="bead empty" data-idea="${idea}" data-key="${idea}" aria-label="Add the habit ${idea}">${icons.plus}<span>${idea}</span></button>`)}`);
   press(find("habits"), id => isDone(store, { id }, date));
 }
 
@@ -56,7 +58,7 @@ export const today = {
       </section>
       <section class="glass narrow">
         <h2>Other tasks</h2>
-        <form class="quick"><input name="title" maxlength="120" autocomplete="off" aria-label="New task" placeholder="Add a task"><button class="pill">Add</button></form>
+        <form class="quick"><input name="title" maxlength="120" autocomplete="off" aria-label="New task" placeholder="Your own task"><button class="pill">Add</button></form>
         <p class="unseen" role="status" data-said></p>
         <div class="checks quiet" data-others></div>
         <details data-later hidden><summary></summary><div></div></details>
@@ -96,7 +98,7 @@ export const today = {
 
     root.querySelector("[data-page]").onclick = event => {
       const button = event.target.closest("button");
-      if (!button) return;
+      if (isEcho(event, button) || !button) return;
       const { dataset } = button;
       if (button.closest("[data-prayers]")) save(() => togglePrayer(store, button.closest("[data-prayers]").dataset.day, Number(dataset.key)));
       else if ("task" in dataset) save(() => toggleTask(store, dataset.key, dateNow()));
@@ -104,9 +106,20 @@ export const today = {
         const habit = { id: dataset.key }, { day } = button.closest("[data-habits]").dataset;
         save(() => mark(store, habit, day, !isDone(store, habit, day)));
       }
+      else if ("idea" in dataset) addIdea(button);
       else if ("edit" in dataset) open(store.get("tasks", dataset.edit));
       else if ("new" in dataset) open(null);
     };
+
+    /** Turn an example into a real task or habit, in the section it was shown in. */
+    function addIdea(button) {
+      const { idea } = button.dataset, day = dateNow(), inHabits = button.closest("[data-habits]"), top = Boolean(button.closest("[data-top]"));
+      let added;
+      const saved = save(() => {
+        added = inHabits ? addHabit(store, { name: idea, color: COLORS[store.all("habits").length % COLORS.length] }, day.slice(0, 7), day) : addTask(store, { title: idea, top, plannedOn: day });
+      });
+      if (saved) root.querySelector(`[data-key="${added.id}"]`)?.focus();
+    }
 
     quick.onsubmit = event => {
       event.preventDefault();
