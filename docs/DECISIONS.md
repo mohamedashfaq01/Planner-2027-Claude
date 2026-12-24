@@ -42,3 +42,4 @@ Newest at the bottom. If a decision changes, add a new row that names the one it
 | 36 | 2026-12-25 | Each habit shows its percentage for the month so far: days marked out of days passed, from the day it was added | Requested by the owner. Future days don't lower it |
 | 37 | 2026-12-25 | Empty sections show up to three examples. Tapping one adds it; nothing is saved before that | Requested by the owner, to make starting easier. Saved samples would lower habit percentages and end up in backups |
 | 38 | 2026-12-25 | The greeting uses the owner's name and an animated smiling star, the app's own gold star with a face | Requested by the owner. The name is in `js/views/home.js`, so decide before publishing whether it may be seen publicly |
+| 39 | 2026-12-25 | The code is in a public GitHub repository, `Planner-2027-Claude`. The app itself is not published | The owner chose public. Commits use GitHub's private email address, and the font licenses are included |

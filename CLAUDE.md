@@ -2,7 +2,7 @@
 
 A personal planner for one person, on phone and laptop, with an Islamic theme. Installable, works offline.
 
-**Status:** Foundation (step 2), Home and Today (step 3) and the Habits grid (part of step 4) are built on the owner's computer and wait for their try-out. Nothing is published.
+**Status:** Foundation (step 2), Home and Today (step 3) and the Habits grid (part of step 4) are built on the owner's computer and wait for their try-out. The code is in a public GitHub repository, so never commit personal data. The app itself is not published.
 
 ## Read first
 

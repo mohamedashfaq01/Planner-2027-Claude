@@ -120,6 +120,5 @@ What went wrong or could have gone wrong while building, and what was done. Most
 | Real phone and Safari | Not tried yet |
 | Two hadith translations | A scholar's check; the app says so beside them |
 | Backup reminder | The rule in `isBackupDue`, `js/rules.js` |
-| Font licenses | Add the full license texts before publishing |
 
 **Adding to this file:** write the problem, the solution and where the code is, in one or two sentences each.
