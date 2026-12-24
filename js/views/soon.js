@@ -20,7 +20,6 @@ function soon(title, text, draw) {
 
 export const today = soon("Today", "Your prayers, three things that matter and habit check-ins will live here.", S.focus);
 export const week = soon("Week", "A calendar that fits your plans around prayer times.", S.journey);
-export const habits = soon("Habits", "Your history for each habit, with a star for every day you did it.", S.water);
 export const goals = soon("Goals", "Your goals for 2027, each with a scene that grows as you progress.", S.quran);
 export const year = soon("Year", "One tile for every day of 2027. By December, they fill a whole wall.", oneTile);
 export const review = soon("Review", "A calm look back at your week and your month.", S.sleep);

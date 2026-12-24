@@ -18,7 +18,7 @@ export const home = {
       <header class="head">
         <div><p class="muted">${longDate.format(today)}</p><h1 tabindex="-1">Assalamu alaikum</h1></div>
         <p class="muted">${hijriDate.format(today)}</p>
-        <a class="gear" href="#settings" aria-label="Backup and settings">${icons.settings}</a>
+        <a class="gear circle" href="#settings" aria-label="Backup and settings">${icons.settings}</a>
       </header>
       <section class="glass arcade" aria-label="The five daily prayers">
         <canvas aria-hidden="true"></canvas>

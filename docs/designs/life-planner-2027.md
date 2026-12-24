@@ -21,7 +21,7 @@ The **Year Canvas**: all 365 days of 2027 on one screen, coloring in as they are
 | **Home** | Greeting, the five prayers, today's tile, top 3, three daily quotes, habits, goals and this week at a glance |
 | **Today** | Mark prayers, top 3, other tasks, habit check-ins |
 | **Week** | Monday-to-Sunday calendar with prayer times; add plans by typing "dentist tuesday 4pm" |
-| **Habits** | Last 7 days and history for each habit; add and edit habits |
+| **Habits** | One month at a time: habits on the left, days 1 to 31 across, one bead per day; add, edit and remove habits |
 | **Goals** | Number goals (7 of 24), project goals (milestones), routine goals (filled in by habits) |
 | **Year** | The Year Canvas, with a summary for each day |
 | **Review** | Week and Month views. Each opens with facts already filled in, then asks what went well, what didn't, and the top 3 for the next period |
@@ -43,6 +43,7 @@ Not in v1: Groceries (v1.1), AI updates, charts page, reminders, sharing, multip
 - **Daily quotes:** one ayah or hadith, one English quote and one shairi, changing each day. Sources are always shown.
 - **Rest days:** a "4 times a week" habit counts only on days it is done, so a rest day never lowers the color.
 - **History is stable:** each habit keeps dated versions of its target, so editing it later does not recolor the past.
+- **Removing a habit** takes it out of the month on screen and every later one, with its marked days there. Earlier months keep it.
 - **Past days:** any past day can be edited; its color updates.
 - **Carried-over priorities:** a priority counts on the day it is finished. Until then it counts on the day it was planned.
 - **Goals and habits:** a habit moves a goal only when both count the same thing. Gym check-ins fill "gym 4 times a week". Reading for 20 minutes does not add a book; finishing one is a single +1 tap.

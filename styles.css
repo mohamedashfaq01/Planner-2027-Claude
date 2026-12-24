@@ -83,7 +83,7 @@ button { border: 0; padding: 0; color: inherit; background: none; font: inherit;
 button:disabled { opacity: 0.5; cursor: default; }
 canvas, svg { display: block; }
 ul { padding: 0; list-style: none; }
-[hidden] { display: none; }
+[hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 .muted { color: var(--muted); }
@@ -196,7 +196,7 @@ nav { display: grid; gap: 5px; }
   text-decoration: none;
 }
 
-#side a svg, .gear svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#side a svg, .circle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #side a:hover { background: rgb(255 255 255 / 0.11); }
 
 .round { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgb(255 255 255 / 0.17); }
@@ -207,6 +207,8 @@ nav [aria-current] .round { color: var(--gold); background: var(--deep); }
 #settings-link { margin-top: auto; font-size: 14.5px; }
 #settings-link[aria-current] { background: rgb(255 255 255 / 0.17); }
 
+.circle { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 50%; background: rgb(255 255 255 / 0.12); }
+.circle:hover { background: rgb(255 255 255 / 0.2); }
 .gear { display: none; }
 
 /* ---------- Notices and dialogs ---------- */
@@ -238,6 +240,96 @@ dialog::backdrop { background: rgb(6 6 26 / 0.62); }
 
 .welcome { display: grid; gap: 8px; margin-top: 20px; }
 
+/* ---------- Habits ---------- */
+
+[data-color="teal"] { --bead: #4fe0d2; }
+[data-color="violet"] { --bead: #ab9cff; }
+[data-color="rose"] { --bead: #ff85b4; }
+[data-color="gold"] { --bead: #ffd166; }
+[data-color="sky"] { --bead: #6fbdff; }
+[data-color="coral"] { --bead: #ff8a70; }
+[data-color="mint"] { --bead: #7be495; }
+[data-color="orchid"] { --bead: #e88cff; }
+[data-color="lime"] { --bead: #d3ee68; }
+[data-color="peach"] { --bead: #ffc49b; }
+
+.switcher { display: flex; align-items: center; gap: 14px; text-align: center; }
+.switcher > div { min-width: 236px; }
+.switcher p { font-size: 14.5px; }
+
+.tracker { --cell: 24px; --size: 19px; --top: 58px; --line-height: 44px; display: grid; grid-template-columns: 184px minmax(0, 1fr); padding: 18px 20px 16px; }
+.names > * { height: var(--line-height); }
+.names > p { display: flex; align-items: flex-end; height: var(--top); padding-bottom: 7px; font: 600 17px/1.2 var(--heading); }
+.names button { display: flex; align-items: center; gap: 10px; width: calc(100% - 8px); border-radius: 12px; font-weight: 600; line-height: 1.2; text-align: left; }
+.names button:hover { background: rgb(255 255 255 / 0.1); }
+.names span { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.names svg { flex: none; width: 18px; height: 18px; fill: var(--bead, none); }
+.names [data-add] { color: var(--muted); }
+.names [data-add] svg { stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.month { overflow-x: auto; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.5) transparent; }
+.days, .string { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--cell), 1fr); }
+
+/* Every day stands under its own small arch. Fridays are gold, and today's arch is lit. */
+.days { height: var(--top); }
+.days span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 58' preserveAspectRatio='none' fill='none' stroke='%23ffd98c' stroke-opacity='.6'%3E%3Cpath vector-effect='non-scaling-stroke' d='M1.5 58V25C1.5 14 12 14 15 2c3 12 13.5 12 13.5 23v33'/%3E%3C/svg%3E") center / 100% 100%;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.days small { color: var(--muted); font-size: 10.5px; font-weight: 500; }
+.days b { display: none; font-weight: inherit; }
+.days .friday, .days .friday small { color: var(--gold); }
+.days .now, .days .now small { color: var(--deep); }
+.days .now { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 58' preserveAspectRatio='none' fill='%23fff'%3E%3Cpath d='M1.5 58V25C1.5 14 12 14 15 2c3 12 13.5 12 13.5 23v33z'/%3E%3C/svg%3E"); }
+
+.string { height: var(--line-height); animation: string 0.9s ease-out; }
+.string > * {
+  -webkit-appearance: none;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  /* the thread, seen only between beads */
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.3) calc(50% - var(--size) / 2), transparent 0 calc(50% + var(--size) / 2), rgb(255 255 255 / 0.3) 0) center / 100% 1px no-repeat;
+  outline-offset: -3px;
+}
+.string .now { background-color: rgb(255 255 255 / 0.14); }
+.string > ::before { content: ""; width: var(--size); height: var(--size); border: 1.5px solid rgb(255 255 255 / 0.62); border-radius: 50%; }
+.string :enabled:hover::before { border-color: var(--bead); box-shadow: 0 0 10px var(--bead); }
+.string :checked::before, fieldset input::before {
+  border-color: transparent;
+  background:
+    radial-gradient(circle at 33% 27%, rgb(255 255 255 / 0.95) 5%, rgb(255 255 255 / 0.25) 20%, transparent 42%),
+    radial-gradient(circle at 50% 40%, var(--bead) 45%, color-mix(in srgb, var(--bead) 55%, #1a0b33));
+  background-origin: border-box;
+  box-shadow: 0 0 11px color-mix(in srgb, var(--bead) 55%, transparent);
+}
+.string :checked::before { animation: bead 0.35s ease-out; }
+.string :disabled, .blank > * { cursor: default; }
+.string :disabled::before { opacity: 0.45; }
+.blank > ::before { opacity: 0.3; }
+
+@keyframes string { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes bead { from { transform: scale(0.4); } 60% { transform: scale(1.2); } }
+
+form label, legend { display: block; margin: 18px 0 8px; padding: 0; font-weight: 600; }
+form [name="name"] { width: 100%; height: 50px; padding: 0 16px; border: 1px solid rgb(255 255 255 / 0.6); border-radius: 16px; color: inherit; background: rgb(255 255 255 / 0.09); font: inherit; }
+form ::placeholder { color: var(--muted); opacity: 1; }
+fieldset { min-width: 0; margin-top: 18px; padding: 0; border: 0; }
+fieldset input { -webkit-appearance: none; appearance: none; display: inline-grid; place-items: center; width: 20%; height: 48px; border-radius: 14px; cursor: pointer; vertical-align: top; }
+fieldset input::before { content: ""; width: 28px; height: 28px; border-radius: 50%; }
+fieldset input:checked::before { outline: 2.5px solid #fff; outline-offset: 3px; }
+form .actions [data-remove] { margin-left: auto; }
+
 /* ---------- Tabs that are not built yet ---------- */
 
 .soon { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: 44px; padding: 28px; }
@@ -266,7 +358,7 @@ dialog::backdrop { background: rgb(6 6 26 / 0.62); }
   #side nav a { flex-direction: column; justify-content: center; gap: 2px; min-height: 54px; padding: 5px 0; border-radius: 18px; font-size: 12px; }
   .round, nav [aria-current] .round { width: 26px; height: 26px; color: inherit; background: none; }
 
-  .gear { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 50%; background: rgb(255 255 255 / 0.12); }
+  .gear { display: grid; }
 }
 
 @media (max-width: 760px) {
@@ -279,11 +371,29 @@ dialog::backdrop { background: rgb(6 6 26 / 0.62); }
   .arcade ul { inset: 0 8px; }
   .arcade li { bottom: 18px; font-size: 14.5px; }
   .soon { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .switcher { width: 100%; justify-content: space-between; }
+  .switcher > div { min-width: 0; }
+  .tracker { grid-template-columns: 124px minmax(0, 1fr); padding: 14px 0 12px 14px; }
+  .names button { font-size: 15px; gap: 8px; }
+  .names svg { width: 15px; height: 15px; }
+}
+
+@media (pointer: coarse) { .month { scrollbar-width: none; } }
+
+/* Fingers need bigger beads than a mouse, so there the days slide sideways. */
+@media (max-width: 760px), (pointer: coarse) {
+  .tracker { --cell: 44px; --size: 28px; --top: 62px; --line-height: 52px; }
+  .days span { font-size: 16px; }
+  .days small { font-size: 11.5px; }
+  .days b { display: inline; }
 }
 
 @media (max-width: 350px) {
   h1 { font-size: 26px; }
   .arcade li { font-size: 12.5px; }
+  .switcher h2 { font-size: 19px; }
+  .switcher p { font-size: 13px; }
+  .tracker { grid-template-columns: 112px minmax(0, 1fr); padding-left: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -81,7 +81,7 @@ The glass and side-menu idea was inspired by Vibha Ramprakash's 2027 planner, wh
 ## Colors
 
 - **The current prayer sets the mood.** Each prayer changes one background and three soft glows. Panels are see-through, so everything follows.
-- **Lantern gold** marks what is done, lit or sacred: lanterns, finished stars, Arabic and Urdu text. It is the only accent.
+- **Lantern gold** marks what is done, lit or sacred: lanterns, finished stars, Arabic and Urdu text. It is the only accent, except on the Habits grid, where each habit has its own color.
 - White is for the main action and the selected tab.
 - Missed days are plain clay tiles or outlined stars. Never red, crosses or broken-streak messages.
 - Text contrast is at least 4.5:1 against the brightest part of the sky behind it. Check all five prayer colors.
@@ -101,8 +101,9 @@ Reem Kufi for headings and large glowing numbers, Hanken Grotesk for everything 
 - **Five arches** (Home): one per prayer, each with its own sky. Marking a prayer lights its lantern.
 - **Scene:** one drawing function that takes progress from 0 to 1, framed in a pointed arch.
 - **Check row:** an eight-point star that turns gold and rotates when done.
+- **Habits grid:** each habit is a string of beads, one per day, under a row of small arches. A done day is a solid glowing bead and an open day is a ring, so it never depends on color alone. Fridays are gold and today's arch is lit. On touch screens the days slide sideways inside the panel and open at today.
 - **Year wall:** 365 tiles. A fuller day is more ornate, so strength never depends on color alone.
-- **Tap areas** are at least 44px; at 320px wide, the habit stars may be 39px across.
+- **Tap areas** are at least 44px on touch screens. With a mouse, the habit beads may be 24px across.
 - **Focus:** a 3px gold outline.
 
 ## Motion

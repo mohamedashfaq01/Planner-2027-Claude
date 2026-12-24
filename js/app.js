@@ -1,30 +1,31 @@
 // Startup and moving between screens.
-import { createStore, openStorage } from "./store.js";
+import { createStore, openStorage, StoreError } from "./store.js";
 import { html } from "./html.js";
 import { icons, star } from "./icons.js";
 import { localDate } from "./rules.js";
 import { startOffline } from "./install.js";
 import { stopAll } from "./scenes/player.js";
 import { home } from "./views/home.js";
+import { habits } from "./views/habits.js";
 import { settings } from "./views/settings.js";
-import { today, week, habits, goals, year, review } from "./views/soon.js";
+import { today, week, goals, year, review } from "./views/soon.js";
 
 const TABS = { home, today, week, habits, goals, year, review };
 const VIEWS = { ...TABS, settings };
 
 const store = createStore(openStorage());
 const main = document.querySelector("main"), notices = document.querySelector("#notices");
-let shown = null, shownDate = "";
+let shown = null, shownDate = "", problem = null;
 
-const context = () => ({ store, today: new Date() });
+const context = { store, save, get today() { return new Date(); } }; // always the real date, even after midnight
 
 function show({ moveFocus = false } = {}) {
   const id = Object.hasOwn(VIEWS, location.hash.slice(1)) ? location.hash.slice(1) : "home";
   shown = VIEWS[id];
   shownDate = localDate(new Date());
   stopAll();
-  main.innerHTML = shown.render(context());
-  shown.mount?.(main, context());
+  main.innerHTML = shown.render(context);
+  shown.mount?.(main, context);
   document.title = id === "home" ? "My 2027" : `${shown.title} · My 2027`;
   document.querySelectorAll("#side a").forEach(link => {
     if (link.hash === `#${id}`) link.setAttribute("aria-current", "page");
@@ -42,6 +43,24 @@ function notice(text, action, onAction) {
   box.innerHTML = html`<p>${text}</p>${action && html`<button class="pill">${action}</button>`}`;
   if (action) box.querySelector("button").onclick = onAction;
   notices.append(box);
+  return box;
+}
+
+/** Make a change to saved data. If it can't be saved, say so and return false. */
+function save(change) {
+  problem?.remove();
+  problem = null;
+  try {
+    change();
+    return true;
+  } catch (error) {
+    if (!(error instanceof StoreError)) throw error;
+    problem = error.reason === "full"
+      ? notice("This device is out of space, so that change wasn't saved. Save a backup, then free up some space.", "Go to backup", () => { location.hash = "settings"; })
+      : notice("That change couldn't be saved on this device.");
+    problem.scrollIntoView({ block: "center" });
+    return false;
+  }
 }
 
 document.querySelector("#brand").innerHTML = html`${star}My 2027`;
@@ -50,9 +69,13 @@ document.querySelector("#settings-link").innerHTML = html`${icons.settings}Backu
 
 addEventListener("hashchange", () => show({ moveFocus: true }));
 addEventListener("storage", event => store.refresh(event.key));
-store.subscribe(() => shown.update?.(main, context()));
+store.subscribe(() => shown.update?.(main, context));
 function checkDay() {
-  if (!document.hidden && shownDate !== localDate(new Date()) && !main.querySelector("dialog[open]")) show(); // a new day has begun
+  const today = localDate(new Date());
+  if (document.hidden || shownDate === today || main.querySelector("dialog[open]")) return;
+  if (shown.newDay) shown.newDay(main, context, shownDate);
+  else show();
+  shownDate = today;
 }
 document.addEventListener("visibilitychange", checkDay);
 setInterval(checkDay, 60_000);

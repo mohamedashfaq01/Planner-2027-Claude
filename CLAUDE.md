@@ -2,7 +2,7 @@
 
 A personal planner for one person, on phone and laptop, with an Islamic theme. Installable, works offline.
 
-**Status:** step 2 (Foundation) is built on the owner's computer and waits for their try-out. Nothing is published.
+**Status:** Foundation (step 2) and the Habits grid (part of step 4) are built on the owner's computer and wait for their try-out. Nothing is published.
 
 ## Read first
 

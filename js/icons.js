@@ -13,5 +13,8 @@ export const icons = {
   goals: icon(html`<path d="M2.5 20.5L10 9l4 5.5 2-2.5 5.5 8.5zM10 9V2.8l5 1.9-5 1.9"/>`),
   year: icon(html`<path d="${STAR_PATH}"/><circle cx="12" cy="12" r="3"/>`),
   review: icon(html`<path d="M18.5 15.5A8 8 0 1 1 10 4a6.5 6.5 0 0 0 8.5 11.5zM17.5 3.5v5M15 6h5"/>`),
-  settings: icon(html`<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>`)
+  settings: icon(html`<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>`),
+  previous: icon(html`<path d="M14.5 5.5L8 12l6.5 6.5"/>`),
+  next: icon(html`<path d="M9.5 5.5L16 12l-6.5 6.5"/>`),
+  plus: icon(html`<path d="M12 5v14M5 12h14"/>`)
 };

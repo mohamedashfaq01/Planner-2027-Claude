@@ -29,6 +29,7 @@ index.html  styles.css  manifest.webmanifest  sw.js  icons/
 js/app.js        navigation and startup
 js/store.js      the only code that reads or writes saved data
 js/rules.js      day color, weeks, goal progress (pure functions)
+js/habits.js     which habits belong to a month, and marking their days
 js/views/        home, today, week, habits, goals, year, review
 js/scenes/       one drawing per habit or goal, given progress from 0 to 1; player.js draws them
 js/backup.js     builds and checks backup files
@@ -59,8 +60,8 @@ Every record has `id`, `updatedAt` and `deletedAt`. Dates are local calendar dat
 | Collection | Holds |
 |---|---|
 | tasks | title, planned date, priority (1 to 3 or none), date finished |
-| habits | name, type (tick, count, hours), dated versions of target and frequency, start and end date |
-| entries | one per habit per day; the ID is built from both, so two devices cannot create duplicates |
+| habits | name, color, order, start date, and the month it was removed from |
+| entries | one per habit per marked day; the ID is built from both, so two devices cannot create duplicates |
 | goals | title, type, target, unit, linked habit |
 | milestones | one per project-goal step |
 | progress | one per change to a number goal, such as "+1 book on March 3" |
@@ -104,7 +105,8 @@ Each step ends with automated tests, a browser check, your try-out and a commit.
 3. **Home and Today.** Top 3, tasks, carried-over tasks, the five prayers, daily quotes.
    *Done when:* tasks survive a restart, yesterday's unfinished tasks appear once, and prayer times match your mosque's timetable for a week of dates.
 4. **Habits.** Setup, check-ins on Today, history, past-day edits.
-   *Done when:* all habits take under 30 seconds and changing a target leaves history alone.
+   *Done when:* all habits take under 30 seconds and editing a habit leaves its history alone.
+   *Status:* the month grid with add, edit and remove was built on 2026-12-25, before step 3, at the owner's request. Check-ins on Today come with step 3. Amounts (5 of 8 glasses) and "4 times a week" are left out unless the owner wants them.
 5. **Goals.** Number, project and routine.
    *Done when:* a gym check-in moves the gym goal without a second entry.
 6. **Year Canvas.** Tiles, day summaries, laptop side panel.

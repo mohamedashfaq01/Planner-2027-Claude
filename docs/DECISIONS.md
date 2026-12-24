@@ -32,3 +32,6 @@ Newest at the bottom. If a decision changes, add a new row that names the one it
 | 26 | 2026-12-25 | Updated plan approved, including proposals 23 to 25. Foundation is built on this computer only | Publishing needs a separate OK |
 | 27 | 2026-12-25 | Each record is saved under its own Local Storage key | Two open tabs cannot overwrite each other, and damage stays contained |
 | 28 | 2026-12-25 | A restore first saves the current planner to a file, then replaces it | Choosing the wrong backup must never cost anything |
+| 29 | 2026-12-25 | Habits is a month grid like a paper habit tracker: habits on the left, days across, a color for each. Replaces the 7-day view | The owner chose it from a picture and wants habits to be easy to add, edit and remove |
+| 30 | 2026-12-25 | PROPOSED: each habit day is simply done or not done. Would replace partly done habits | Matches the owner's picture; a target can sit in the name, such as "Read 10 pages" |
+| 31 | 2026-12-25 | A restore waits for the owner to confirm the safety file arrived | A browser doesn't tell the app whether a download worked |
