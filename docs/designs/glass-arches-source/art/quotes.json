@@ -1,0 +1,183 @@
+{
+ "islamic": [
+  {
+   "kind": "quran",
+   "ar": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+   "en": "But lo! with hardship goeth ease,",
+   "ref": "Qur'an 94:5",
+   "translator": "Marmaduke Pickthall (1930)",
+   "theme": "hope",
+   "url": "https://quran.com/94/5",
+   "second_url": "https://api.alquran.cloud/v1/ayah/94:5/editions/quran-uthmani,en.pickthall"
+  },
+  {
+   "kind": "quran",
+   "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ",
+   "en": "O ye who believe! Seek help in steadfastness and prayer. Lo! Allah is with the steadfast.",
+   "ref": "Qur'an 2:153",
+   "translator": "Marmaduke Pickthall (1930)",
+   "theme": "sabr",
+   "url": "https://quran.com/2/153",
+   "second_url": "https://api.alquran.cloud/v1/ayah/2:153/editions/quran-uthmani,en.pickthall"
+  },
+  {
+   "kind": "quran",
+   "ar": "وَتَوَكَّلْ عَلَى ٱللَّهِ ۚ وَكَفَىٰ بِٱللَّهِ وَكِيلًا",
+   "en": "And put thy trust in Allah, for Allah is sufficient as Trustee.",
+   "ref": "Qur'an 33:3",
+   "translator": "Marmaduke Pickthall (1930)",
+   "theme": "hope",
+   "url": "https://quran.com/33/3",
+   "second_url": "https://api.alquran.cloud/v1/ayah/33:3/editions/quran-uthmani,en.pickthall"
+  },
+  {
+   "kind": "quran",
+   "ar": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ",
+   "en": "Therefore remember Me, I will remember you. Give thanks to Me, and reject not Me.",
+   "ref": "Qur'an 2:152",
+   "translator": "Marmaduke Pickthall (1930)",
+   "theme": "gratitude",
+   "url": "https://quran.com/2/152",
+   "second_url": "https://api.alquran.cloud/v1/ayah/2:152/editions/quran-uthmani,en.pickthall"
+  },
+  {
+   "kind": "quran",
+   "ar": "وَٱلَّذِينَ جَـٰهَدُوا۟ فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ ٱللَّهَ لَمَعَ ٱلْمُحْسِنِينَ",
+   "en": "As for those who strive in Us, We surely guide them to Our paths, and lo! Allah is with the good.",
+   "ref": "Qur'an 29:69",
+   "translator": "Marmaduke Pickthall (1930)",
+   "theme": "effort",
+   "url": "https://quran.com/29/69",
+   "second_url": "https://api.alquran.cloud/v1/ayah/29:69/editions/quran-uthmani,en.pickthall"
+  },
+  {
+   "kind": "hadith",
+   "ar": "عَجَبًا لِأَمْرِ الْمُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، وَلَيْسَ ذَاكَ لِأَحَدٍ إِلَّا لِلْمُؤْمِنِ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ، فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ، فَكَانَ خَيْرًا لَهُ",
+   "en": "How wonderful is the affair of the believer: all of it is good, and this is so for no one but the believer. If ease comes to them, they are thankful, and that is good for them; if hardship comes to them, they are patient, and that is good for them.",
+   "ref": "Sahih Muslim 2999",
+   "translator": "plain rendering, needs scholar check",
+   "theme": "sabr",
+   "url": "https://hadeethenc.com/en/browse/hadith/3298",
+   "second_url": "https://en.tohed.com/hadith/muslim/2999"
+  },
+  {
+   "kind": "hadith",
+   "ar": "سُئِلَ النَّبِيُّ ﷺ أَىُّ الأَعْمَالِ أَحَبُّ إِلَى اللَّهِ قَالَ «أَدْوَمُهَا وَإِنْ قَلَّ». وَقَالَ «اكْلَفُوا مِنَ الأَعْمَالِ مَا تُطِيقُونَ»",
+   "en": "The Prophet ﷺ was asked, “Which deeds are most beloved to Allah?” He said, “The most constant of them, even if they are few.” And he said, “Take on only those deeds you are able to do.”",
+   "ref": "Sahih al-Bukhari 6465",
+   "translator": "plain rendering, needs scholar check",
+   "theme": "effort",
+   "url": "https://amrayn.com/bukhari:6465",
+   "second_url": "https://en.tohed.com/hadith/bukhari/6465"
+  }
+ ],
+ "english": [
+  {
+   "text": "I learned this, at least, by my experiment; that if one advances confidently in the direction of his dreams, and endeavors to live the life which he has imagined, he will meet with a success unexpected in common hours.",
+   "author": "Henry David Thoreau",
+   "work": "Walden, “Conclusion”, 1854",
+   "url": "https://www.gutenberg.org/ebooks/205"
+  },
+  {
+   "text": "I have learned that success is to be measured not so much by the position that one has reached in life as by the obstacles which he has overcome while trying to succeed.",
+   "author": "Booker T. Washington",
+   "work": "Up from Slavery, 1901",
+   "url": "https://www.gutenberg.org/ebooks/2376"
+  },
+  {
+   "text": "I’m not afraid of storms, for I’m learning how to sail my ship.",
+   "author": "Louisa May Alcott",
+   "work": "Little Women, ch. 44 (spoken by Amy), 1869",
+   "url": "https://www.gutenberg.org/ebooks/514"
+  },
+  {
+   "text": "…the growing good of the world is partly dependent on unhistoric acts…",
+   "author": "George Eliot",
+   "work": "Middlemarch, Finale, 1872",
+   "url": "https://www.gutenberg.org/ebooks/145"
+  },
+  {
+   "text": "Let us, then, be up and doing,\nWith a heart for any fate;\nStill achieving, still pursuing,\nLearn to labor and to wait.",
+   "author": "Henry Wadsworth Longfellow",
+   "work": "“A Psalm of Life”, 1838",
+   "url": "https://www.gutenberg.org/ebooks/1365"
+  },
+  {
+   "text": "Nothing great was ever achieved without enthusiasm.",
+   "author": "Ralph Waldo Emerson",
+   "work": "Essays: First Series, “Circles”, 1841",
+   "url": "https://www.gutenberg.org/ebooks/2944"
+  },
+  {
+   "text": "Do not act as if thou wert going to live ten thousand years. Death hangs over thee. While thou livest, while it is in thy power, be good.",
+   "author": "Marcus Aurelius",
+   "work": "Meditations IV.17, c. 170–180 (trans. George Long, 1862)",
+   "url": "https://www.gutenberg.org/ebooks/15877"
+  }
+ ],
+ "shairi": [
+  {
+   "ur": "خودی کو کر بلند اتنا کہ ہر تقدیر سے پہلے\nخدا بندے سے خود پوچھے بتا تیری رضا کیا ہے",
+   "roman": "Khudi ko kar buland itna ke har taqdeer se pehle\nKhuda bande se khud poochhe bata teri raza kya hai",
+   "meaning": "Raise your inner self so high that before every turn of destiny, God Himself asks you: tell Me, what is it you wish for?",
+   "poet": "Allama Iqbal",
+   "work": "Bal-e-Jibril (1935)",
+   "url": "https://www.rekhta.org/ghazals/khirad-mandon-se-kyaa-puuchhuun-ki-merii-ibtidaa-kyaa-hai-allama-iqbal-ghazals?lang=ur",
+   "second_url": "https://ur.wikisource.org/wiki/%D8%AE%D9%90%D8%B1%D8%AF%D9%85%D9%86%D8%AF%D9%88%DA%BA_%D8%B3%DB%92_%DA%A9%DB%8C%D8%A7_%D9%BE%D9%8F%D9%88%DA%86%DA%BE%D9%88%DA%BA_%DA%A9%DB%81_%D9%85%DB%8C%D8%B1%DB%8C_%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7_%DA%A9%DB%8C%D8%A7_%DB%81%DB%92"
+  },
+  {
+   "ur": "ستاروں سے آگے جہاں اور بھی ہیں\nابھی عشق کے امتحاں اور بھی ہیں",
+   "roman": "Sitaron se aage jahan aur bhi hain\nAbhi ishq ke imtihan aur bhi hain",
+   "meaning": "Beyond the stars there are still more worlds; love and devotion still have more tests ahead. Do not stop at what you have already reached.",
+   "poet": "Allama Iqbal",
+   "work": "Bal-e-Jibril (1935)",
+   "url": "https://www.rekhta.org/ghazals/sitaaron-se-aage-jahaan-aur-bhii-hain-allama-iqbal-ghazals-1?lang=ur",
+   "second_url": "https://ur.wikisource.org/wiki/%D8%B3%D8%AA%D8%A7%D8%B1%D9%88%DA%BA_%D8%B3%DB%92_%D8%A2%DA%AF%DB%92_%D8%AC%DB%81%D8%A7%DA%BA_%D8%A7%D9%88%D8%B1_%D8%A8%DA%BE%DB%8C_%DB%81%DB%8C%DA%BA"
+  },
+  {
+   "ur": "نہیں ہے ناامید اقبالؔ اپنی کشت ویراں سے\nذرا نم ہو تو یہ مٹی بہت زرخیز ہے ساقی",
+   "roman": "Nahin hai na-umeed Iqbal apni kisht-e-veeran se\nZara nam ho to ye mitti bahut zarkhez hai saqi",
+   "meaning": "Iqbal has not lost hope in his barren field: give this soil a little moisture and it is very fertile. What looks lifeless may only need some care.",
+   "poet": "Allama Iqbal",
+   "work": "Bal-e-Jibril (1935)",
+   "url": "https://www.rekhta.org/ghazals/digar-guun-hai-jahaan-taaron-kii-gardish-tez-hai-saaqii-allama-iqbal-ghazals?lang=ur",
+   "second_url": "https://ur.wikisource.org/wiki/%D8%AF%DA%AF%D8%B1%DA%AF%D9%8F%D9%88%DA%BA_%DB%81%DB%92_%D8%AC%DB%81%D8%A7%DA%BA%D8%8C_%D8%AA%D8%A7%D8%B1%D9%88%DA%BA_%DA%A9%DB%8C_%DA%AF%D8%B1%D8%AF%D8%B4_%D8%AA%DB%8C%D8%B2_%DB%81%DB%92_%D8%B3%D8%A7%D9%82%DB%8C"
+  },
+  {
+   "ur": "عمل سے زندگی بنتی ہے جنت بھی جہنم بھی\nیہ خاکی اپنی فطرت میں نہ نوری ہے نہ ناری ہے",
+   "roman": "Amal se zindagi banti hai jannat bhi jahannam bhi\nYe khaki apni fitrat mein na noori hai na naari hai",
+   "meaning": "It is by deeds that life becomes a heaven or a hell; by nature this creature of clay is made neither of light nor of fire. What we do shapes what we become.",
+   "poet": "Allama Iqbal",
+   "work": "Bang-e-Dara (1924), “Tulu-e-Islam”",
+   "url": "https://www.rekhta.org/poets/allama-iqbal/couplets?lang=ur",
+   "second_url": "https://ur.wikisource.org/wiki/%D8%B7%D9%84%D9%88%D8%B9%D9%90_%D8%A7%D9%90%D8%B3%D9%84%D8%A7%D9%85"
+  },
+  {
+   "ur": "رنج سے خوگر ہوا انساں تو مٹ جاتا ہے رنج\nمشکلیں مجھ پر پڑیں اتنی کہ آساں ہو گئیں",
+   "roman": "Ranj se khugar hua insaan to mit jata hai ranj\nMushkilen mujh par padin itni ke aasaan ho gayin",
+   "meaning": "Once a person grows used to sorrow, sorrow fades away; so many difficulties fell on me that they became easy.",
+   "poet": "Mirza Ghalib",
+   "work": "Divan-e-Ghalib",
+   "url": "https://www.rekhta.org/ghazals/sab-kahaan-kuchh-laala-o-gul-men-numaayaan-ho-gaiin-mirza-ghalib-ghazals?lang=ur",
+   "second_url": "https://ur.wikisource.org/wiki/%D8%B3%D8%A8_%DA%A9%DB%81%D8%A7%DA%BA_%DA%A9%DA%86%DA%BE_%D9%84%D8%A7%D9%84%DB%81_%D9%88_%DA%AF%D9%84_%D9%85%DB%8C%DA%BA_%D9%86%D9%85%D8%A7%DB%8C%D8%A7%DA%BA_%DB%81%D9%88_%DA%AF%D8%A6%DB%8C%DA%BA"
+  },
+  {
+   "ur": "مت سہل ہمیں جانو پھرتا ہے فلک برسوں\nتب خاک کے پردے سے انسان نکلتے ہیں",
+   "roman": "Mat sahl hamein jaano phirta hai falak barson\nTab khaak ke parde se insaan nikalte hain",
+   "meaning": "Do not take us lightly: the heavens turn for years before a true human being emerges from behind the veil of dust. Every person is hard-won and precious.",
+   "poet": "Mir Taqi Mir",
+   "work": "",
+   "url": "https://www.rekhta.org/ghazals/jin-ke-liye-apne-to-yuun-jaan-nikalte-hain-mir-taqi-mir-ghazals?lang=ur",
+   "second_url": "https://ur.wikisource.org/wiki/%D8%AC%D9%86_%DA%A9%DB%92_%D9%84%DB%8C%DB%92_%D8%A7%D9%BE%D9%86%DB%92_%D8%AA%D9%88_%DB%8C%D9%88%DA%BA_%D8%AC%D8%A7%D9%86_%D9%86%DA%A9%D9%84%D8%AA%DB%92_%DB%81%DB%8C%DA%BA"
+  },
+  {
+   "ur": "بارے دنیا میں رہو غم زدہ یا شاد رہو\nایسا کچھ کر کے چلو یاں کہ بہت یاد رہو",
+   "roman": "Baare duniya mein raho gham-zada ya shaad raho\nAisa kuchh kar ke chalo yaan ke bahut yaad raho",
+   "meaning": "Whether you live in this world in sorrow or in joy, do something here before you go that makes you long remembered.",
+   "poet": "Mir Taqi Mir",
+   "work": "",
+   "url": "https://www.rekhta.org/ghazals/baare-duniyaa-men-raho-gam-zada-yaa-shaad-raho-mir-taqi-mir-ghazals?lang=ur",
+   "second_url": "https://ur.wikisource.org/wiki/%D8%A8%D8%A7%D8%B1%DB%92_%D8%AF%D9%86%DB%8C%D8%A7_%D9%85%DB%8C%DA%BA_%D8%B1%DB%81%D9%88_%D8%BA%D9%85_%D8%B2%D8%AF%DB%81_%DB%8C%D8%A7_%D8%B4%D8%A7%D8%AF_%D8%B1%DB%81%D9%88"
+  }
+ ]
+}

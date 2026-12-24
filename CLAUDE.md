@@ -1,0 +1,52 @@
+# My 2027 Life Planner
+
+A personal planner for one person, on phone and laptop, with an Islamic theme. Installable, works offline.
+
+**Status:** step 2 (Foundation) in progress, on the owner's computer only. Nothing is published.
+
+## Read first
+
+- `docs/plans/implementation-plan.md`: build steps, data, tests
+- `docs/designs/life-planner-2027.md`: what the app does and its rules
+- `DESIGN.md`: colors, type, components
+- `docs/DECISIONS.md`: every decision and why. Add a row when one changes
+- `docs/designs/prototype-glass-arches.html`: the approved look, with sample content
+
+## Stack
+
+HTML, CSS and vanilla JavaScript modules. No framework, no build step, no CDN at runtime. Local Storage first; sync comes later. Discuss any new technology with the owner before adding it.
+
+Tests: `node --test` (once app code exists).
+
+## Working with the owner
+
+- Ask one question at a time, in plain words, with examples.
+- Build one feature at a time. Test it, let the owner try it, then wait for their OK before the next.
+- Keep screens simple. The owner dislikes flat, generic designs and clutter.
+
+## Never do without the owner's OK
+
+- Push, deploy, or touch a live database.
+- Add a dependency or a paid service.
+
+Never put secrets (`.env`, keys, passwords) in Git or in chat.
+
+## Models and agents
+
+- **Opus decides, Sonnet builds.** `/model opusplan` plans with Opus and codes with Sonnet. By hand: `/model opus` for design and tricky bugs, `/model sonnet` for everyday coding.
+- **Plan first on anything big.** Plan mode (Shift+Tab) changes nothing until the owner approves.
+- **The main session is the orchestrator.** It plans the feature, hands out the work, and reports back. Independent jobs can run in parallel.
+- Agents live in `.claude/agents/`, one file per role. Each works in its own fresh context.
+
+| Agent | Model | Job | When |
+|---|---|---|---|
+| qa | Sonnet | Writes and runs tests after every change. Never edits app code | Start with this |
+| reviewer | Opus | Checks the code before each commit | Start with this |
+| developer | Sonnet | Builds the approved feature | Add later |
+| product-owner | Opus | Reviews features and writes tasks | Add later |
+
+## Habits
+
+- One feature per session. `/clear` between unrelated tasks.
+- Run the tests before every commit. Commit small and often.
+- Keep this file short and current. Update it after correcting Claude twice on the same thing.
