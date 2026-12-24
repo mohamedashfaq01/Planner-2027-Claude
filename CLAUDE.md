@@ -17,13 +17,14 @@ A personal planner for one person, on phone and laptop, with an Islamic theme. I
 HTML, CSS and vanilla JavaScript modules. No framework, no build step, no CDN at runtime. Local Storage first; sync comes later. Discuss any new technology with the owner before adding it.
 
 - `npm start`: open the app at http://localhost:4827
-- `npm test`: run the tests
+- `npm test`: run the existing tests
 - `npm run stamp`: run after changing any app file, so devices notice the update
 
 ## Working with the owner
 
 - Ask one question at a time, in plain words, with examples.
-- Build one feature at a time. Test it, let the owner try it, then wait for their OK before the next.
+- **Don't add new test cases.** The owner doesn't want them. Run the existing ones, and check new work by using it in the browser.
+- Build one feature at a time. Check it, let the owner try it, then wait for their OK before the next.
 - Keep screens simple. The owner dislikes flat, generic designs and clutter.
 
 ## Never do without the owner's OK
@@ -42,7 +43,7 @@ Never put secrets (`.env`, keys, passwords) in Git or in chat.
 
 | Agent | Model | Job | When |
 |---|---|---|---|
-| qa | Sonnet | Writes and runs tests after every change. Never edits app code | Start with this |
+| qa | Sonnet | Runs the existing tests and checks the app in the browser. Never adds test cases or edits app code | Start with this |
 | reviewer | Opus | Checks the code before each commit | Start with this |
 | developer | Sonnet | Builds the approved feature | Add later |
 | product-owner | Opus | Reviews features and writes tasks | Add later |
@@ -50,5 +51,5 @@ Never put secrets (`.env`, keys, passwords) in Git or in chat.
 ## Habits
 
 - One feature per session. `/clear` between unrelated tasks.
-- Run the tests before every commit. Commit small and often.
+- Run the existing tests before every commit. Commit small and often.
 - Keep this file short and current. Update it after correcting Claude twice on the same thing.

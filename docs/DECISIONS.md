@@ -35,3 +35,4 @@ Newest at the bottom. If a decision changes, add a new row that names the one it
 | 29 | 2026-12-25 | Habits is a month grid like a paper habit tracker: habits on the left, days across, a color for each. Replaces the 7-day view | The owner chose it from a picture and wants habits to be easy to add, edit and remove |
 | 30 | 2026-12-25 | PROPOSED: each habit day is simply done or not done. Would replace partly done habits | Matches the owner's picture; a target can sit in the name, such as "Read 10 pages" |
 | 31 | 2026-12-25 | A restore waits for the owner to confirm the safety file arrived | A browser doesn't tell the app whether a download worked |
+| 32 | 2026-12-25 | No new test cases. The existing ones stay and are run before each commit; new work is checked in the browser | The owner asked for no more test cases |

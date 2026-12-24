@@ -96,7 +96,7 @@ Known limit: water tapped on both devices while offline keeps only the newest co
 
 ## Steps
 
-Each step ends with automated tests, a browser check, your try-out and a commit. The next step waits for your OK.
+Each step ends with a run of the existing tests, a browser check, your try-out and a commit. No new test cases are added (decision 32). The next step waits for your OK.
 
 1. **Visual style.** Done: `DESIGN.md` and `docs/designs/prototype-glass-arches.html`. The prototype is a reference; the app is rebuilt cleanly around the store.
 2. **Foundation.** Git, design system, app shell with navigation, store, backup export and import, offline install, first publish to the permanent address.
@@ -123,6 +123,8 @@ Each step ends with automated tests, a browser check, your try-out and a commit.
 
 ## Test Plan
 
+No new test cases are added (decision 32). From here on, this is a list of things to check by hand in the browser.
+
 ```
 RULES (automated)                          JOURNEYS (browser, phone and laptop size)
 day color: none, partial, full, rest day   add, finish and carry over a task
@@ -139,7 +141,7 @@ two tabs open at once                      offline edits, same-item clash, late 
                                            deletion, over 1,000 records, no access for others
 ```
 
-Current coverage is 0 because no code exists. Every path above must be covered by the end of its step.
+Existing tests cover saving, backups, dates, offline files and habits.
 
 ## Failure Modes
 
@@ -151,7 +153,7 @@ Current coverage is 0 because no code exists. Every path above must be covered b
 | Sync is offline or paused | Small "saved on this device" note | Keep working; retry |
 | A new version is published while open | "Update ready" | Update when you choose, never mid-typing |
 
-No critical gaps: each has planned handling and a test.
+No critical gaps: each has planned handling.
 
 ## Security
 

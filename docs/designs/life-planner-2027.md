@@ -89,7 +89,7 @@ A free static web host over HTTPS, installed from the browser on phone and lapto
 
 ## Next Steps
 
-Each step is tested before the next one starts.
+Each step is checked before the next one starts.
 
 1. Visual design system (done)
 2. App shell, on-device saving, backup, PWA install
