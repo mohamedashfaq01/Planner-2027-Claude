@@ -9,6 +9,7 @@ A personal planner for one person, on phone and laptop, with an Islamic theme. I
 - `docs/plans/implementation-plan.md`: build steps, data, tests
 - `docs/designs/life-planner-2027.md`: what the app does and its rules
 - `DESIGN.md`: colors, type, components
+- `docs/README.md` and `docs/technical/`: how the code works, for the owner (a Java developer). Keep them current, in simple English
 - `docs/DECISIONS.md`: every decision and why. Add a row when one changes
 - `docs/designs/prototype-glass-arches.html`: the approved look, with sample content
 
