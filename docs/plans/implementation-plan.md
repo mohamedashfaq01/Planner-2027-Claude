@@ -16,7 +16,7 @@ Where each record is saved: one Local Storage entry per record, so two open tabs
 | Hosting | Cloudflare static assets | Decision 14 |
 | Sync (step 9) | Supabase, using its official browser library stored in the project | Handles login renewal safely; no CDN at runtime |
 | Artwork | Drawn in code on canvas | No image files; scenes respond to progress |
-| Prayer times | To be decided before step 3; see Open Decisions | |
+| Prayer times | Own calculation in js/prayer.js | Works offline, needs no library, and the location never leaves the device |
 | Tests | Node's built-in test runner; gstack `/qa` for the browser | Node is already installed; adds nothing to the app |
 | History | Local Git repository | Undo, and `/review` needs it |
 
@@ -37,6 +37,9 @@ js/html.js       page content; typed text is always shown as text
 js/install.js    installing, offline use and updates
 tools/stamp.js   lists the app files in sw.js; run after any change
 js/prayer.js     prayer times and Hijri date
+js/tasks.js      today's tasks, the top three, carried-over tasks
+js/quotes.js     the three daily quotes
+js/cities.js     cities to choose from
 data/quotes.json the daily quotes, with sources
 fonts/           shipped with the app; the Arabic and Urdu fonts arrive with the quotes in step 3
 js/sync.js       step 9 only
@@ -59,7 +62,7 @@ Every record has `id`, `updatedAt` and `deletedAt`. Dates are local calendar dat
 
 | Collection | Holds |
 |---|---|
-| tasks | title, planned date, priority (1 to 3 or none), date finished |
+| tasks | title, planned date, whether it is one of the three that matter, order, date finished |
 | habits | name, color, order, start date, and the month it was removed from |
 | entries | one per habit per marked day; the ID is built from both, so two devices cannot create duplicates |
 | goals | title, type, target, unit, linked habit |
@@ -67,7 +70,7 @@ Every record has `id`, `updatedAt` and `deletedAt`. Dates are local calendar dat
 | progress | one per change to a number goal, such as "+1 book on March 3" |
 | prayers | one per prayer per day, marked or not; the ID is built from both |
 | events | title, date, start, length; a repeating plan is one record with its weekdays, plus exceptions |
-| settings | city, prayer calculation method, Asr time, Hijri adjustment in days |
+| settings | city, prayer calculation method, Asr time, minutes to match the mosque, Hijri adjustment in days |
 | reviews | one per week or month: what went well, what didn't, next top 3 |
 
 **Day color:** (daily habits, each 0 to 1, + priorities finished, + weekly habits done that day) divided by the number of those items. Shown as blank plus four strengths. A weekly habit not done that day is not an item. A day with no items is blank. Prayers and events are never items.
@@ -104,9 +107,10 @@ Each step ends with a run of the existing tests, a browser check, your try-out a
    *Status:* built and tested on the owner's computer on 2026-12-25. The phone checks and the first publish wait for the owner's OK.
 3. **Home and Today.** Top 3, tasks, carried-over tasks, the five prayers, daily quotes.
    *Done when:* tasks survive a restart, yesterday's unfinished tasks appear once, and prayer times match your mosque's timetable for a week of dates.
+   *Status:* built on 2026-12-25, waiting for the owner's try-out. The mosque timetable check is the owner's.
 4. **Habits.** Setup, check-ins on Today, history, past-day edits.
    *Done when:* all habits take under 30 seconds and editing a habit leaves its history alone.
-   *Status:* the month grid with add, edit and remove was built on 2026-12-25, before step 3, at the owner's request. Check-ins on Today come with step 3. Amounts (5 of 8 glasses) and "4 times a week" are left out unless the owner wants them.
+   *Status:* the month grid with add, edit and remove was built on 2026-12-25, before step 3, at the owner's request. Check-ins on Today and a monthly percentage for each habit were added with step 3. Amounts (5 of 8 glasses) and "4 times a week" are left out unless the owner wants them.
 5. **Goals.** Number, project and routine.
    *Done when:* a gym check-in moves the gym goal without a second entry.
 6. **Year Canvas.** Tiles, day summaries, laptop side panel.
@@ -169,8 +173,8 @@ No critical gaps: each has planned handling.
 
 ## Open Decisions
 
-1. **Prayer times (before step 3).** Recommended: a small open-source calculation library stored in the project. It works offline and never shares your location. Alternatives: an online service, which needs a connection, or typing in your mosque's timetable, which is the most exact but takes effort.
-2. **City, calculation method and Asr time (before step 3).** Only you can choose these.
+1. **Prayer times.** Decided: calculated in the app (decision 33).
+2. **City, calculation method and Asr time.** The owner chooses these in Settings.
 3. **More quotes (before January 1).** There are 7 sets, so they repeat weekly. Hadith wording and shairi meanings still need checking by someone you trust.
 4. **Real goals and habits (before January 1).** The interview was postponed.
 
@@ -202,6 +206,6 @@ Checked 2026-12-25; recheck before step 9.
 | Design Review | `/plan-design-review` | UI/UX gaps | 0 | not run | style chosen from a prototype |
 
 - **OUTSIDE COVERAGE:** unavailable; no second model has reviewed this plan.
-- **VERDICT:** Step 1 is done. Step 2 (Foundation) is in progress, on the owner's computer only.
+- **VERDICT:** Step 1 is done. Steps 2 and 3 and the Habits grid are built on the owner's computer only and wait for their try-out.
 
-UNRESOLVED: the four items under Open Decisions
+UNRESOLVED: items 3 and 4 under Open Decisions

@@ -32,6 +32,17 @@ export function mark(store, habit, date, done) {
   else store.remove("entries", id);
 }
 
+/**
+ * The share of days done in a month so far, from 0 to 100, or null before it begins.
+ * Days still to come don't count, and neither do days before the habit was added, unless they were marked.
+ */
+export function monthPercent(store, habit, dates, today) {
+  const lived = dates.filter(date => date <= today), first = lived.findIndex(date => date >= habit.startsOn || isDone(store, habit, date));
+  if (first < 0) return null;
+  const counted = lived.slice(first);
+  return Math.round(counted.filter(date => isDone(store, habit, date)).length / counted.length * 100);
+}
+
 /** The marked days in a month and every later one. */
 export const daysFrom = (store, habit, month) => store.all("entries").filter(entry => entry.habitId === habit.id && monthOf(entry.date) >= month);
 

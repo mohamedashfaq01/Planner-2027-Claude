@@ -26,12 +26,23 @@ const onResize = new ResizeObserver(entries => {
   wake();
 });
 
-/** Start drawing. `draw(context, width, height, progress, seconds)` is called for every picture. */
+/** Start drawing. `draw(context, width, height, progress, seconds)` is called for every picture. Progress is a number, or a list of them. */
 export function play(canvas, draw, progress = 1) {
-  playing.set(canvas, { draw, shown: reduced.matches ? progress : 0, target: progress, visible: false, dueAt: 0 });
+  playing.set(canvas, { draw, shown: reduced.matches ? progress : each(progress, () => 0), target: progress, visible: false, dueAt: 0 });
   onScreen.observe(canvas);
   onResize.observe(canvas);
 }
+
+/** Give a scene new progress. It moves there gently. `redraw` draws it again even if nothing changed. */
+export function aim(canvas, progress, redraw = false) {
+  const item = playing.get(canvas);
+  if (!item || (!redraw && String(item.target) === String(progress))) return;
+  Object.assign(item, { target: progress, dueAt: 0 });
+  wake();
+}
+
+const each = (value, change) => Array.isArray(value) ? value.map(change) : change(value);
+const near = (from, to, part) => Math.abs(to - from) < SETTLED ? to : from + (to - from) * part;
 
 /** Forget every scene. Called before the screen changes. */
 export function stopAll() {
@@ -52,9 +63,9 @@ function frame(time) {
     lastTime = time;
     for (const [canvas, item] of playing) {
       if (!item.visible || time < item.dueAt || !canvas.clientWidth) continue;
-      item.shown += (item.target - item.shown) * (still ? 1 : 1 - Math.exp(-elapsed / 200));
-      if (Math.abs(item.target - item.shown) < SETTLED) item.shown = item.target;
-      item.dueAt = item.shown !== item.target ? 0 : still ? Infinity : time + RESTING_MS;
+      const part = still ? 1 : 1 - Math.exp(-elapsed / 200), { shown } = item;
+      item.shown = each(item.target, (to, i) => near(Array.isArray(shown) ? shown[i] : shown, to, part));
+      item.dueAt = String(item.shown) !== String(item.target) ? 0 : still ? Infinity : time + RESTING_MS;
       const { context, width, height } = prepare(canvas);
       item.draw(context, width, height, item.shown, still ? 0 : time / 1000);
     }

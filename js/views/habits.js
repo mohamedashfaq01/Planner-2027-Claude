@@ -2,11 +2,11 @@
 import { html } from "../html.js";
 import { icons, star } from "../icons.js";
 import { localDate } from "../rules.js";
-import { addHabit, COLORS, daysFrom, editHabit, habitsIn, isDone, mark, removeHabit } from "../habits.js";
+import { hijriRange } from "../prayer.js";
+import { addHabit, COLORS, daysFrom, editHabit, habitsIn, isDone, mark, monthPercent, removeHabit } from "../habits.js";
 
 const LINES = 6; // a short list still looks like a page to fill in
 const monthName = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" });
-const hijriMonths = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { month: "long", year: "numeric" });
 const dayName = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" });
 const weekday = new Intl.DateTimeFormat("en-US", { weekday: "short" });
 
@@ -23,7 +23,7 @@ function grid(list, days, today) {
   return html`
     <div class="names">
       <p class="muted">Daily</p>
-      ${list.map(habit => html`<button data-edit="${habit.id}" data-color="${habit.color}" aria-label="Edit ${habit.name}">${star}<span>${habit.name}</span></button>`)}
+      ${list.map(habit => html`<button data-edit="${habit.id}" data-color="${habit.color}" >${star}<span>${habit.name}</span><em></em></button>`)}
       <button data-add>${icons.plus}<span>Add a habit</span></button>
     </div>
     <div class="month">
@@ -44,14 +44,18 @@ function draw(root, { store, today }) {
     tracker.innerHTML = drawn = next;
     // Only when it changes, or a screen reader could repeat the month after every tap.
     root.querySelector("[data-month]").textContent = monthName.format(days[0]);
-    root.querySelector("[data-hijri]").textContent = hijriMonths.formatRange(days[0], days.at(-1));
+    root.querySelector("[data-hijri]").textContent = hijriRange(store, days[0], days.at(-1));
     tracker.querySelectorAll(".string[data-habit]").forEach(string => {
       const beads = string.querySelectorAll("input:enabled");
       if (beads.length) beads[beads.length - 1].tabIndex = 0; // Tab goes from habit to habit, arrow keys from day to day
     });
     if (scrolled !== undefined) tracker.querySelector(".month").scrollLeft = scrolled;
   }
+  const dates = days.map(localDate);
   list.forEach((habit, i) => {
+    const percent = monthPercent(store, habit, dates, localDate(today)), button = tracker.querySelectorAll("[data-edit]")[i];
+    button.querySelector("em").textContent = percent === null ? "" : `${percent}%`;
+    button.setAttribute("aria-label", `Edit ${habit.name}${percent === null ? "" : `, ${percent}% so far this month`}`);
     tracker.querySelectorAll(".string[data-habit]")[i].querySelectorAll("input").forEach(bead => { bead.checked = isDone(store, habit, bead.value); });
   });
 }

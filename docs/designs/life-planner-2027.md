@@ -21,7 +21,7 @@ The **Year Canvas**: all 365 days of 2027 on one screen, coloring in as they are
 | **Home** | Greeting, the five prayers, today's tile, top 3, three daily quotes, habits, goals and this week at a glance |
 | **Today** | Mark prayers, top 3, other tasks, habit check-ins |
 | **Week** | Monday-to-Sunday calendar with prayer times; add plans by typing "dentist tuesday 4pm" |
-| **Habits** | One month at a time: habits on the left, days 1 to 31 across, one bead per day; add, edit and remove habits |
+| **Habits** | One month at a time: habits on the left, days 1 to 31 across, one bead per day; add, edit and remove habits; each shows its percentage for the month so far |
 | **Goals** | Number goals (7 of 24), project goals (milestones), routine goals (filled in by habits) |
 | **Year** | The Year Canvas, with a summary for each day |
 | **Review** | Week and Month views. Each opens with facts already filled in, then asks what went well, what didn't, and the top 3 for the next period |
@@ -72,8 +72,8 @@ Look and layout: `prototype-glass-arches.html` and `../../DESIGN.md`. `wireframe
 ## Open Questions
 
 1. What are the real 2027 goals and habit targets? Postponed by the owner; sample content until then.
-2. Which city, prayer calculation method and Asr time (standard or Hanafi) should be used?
-3. How should prayer times be calculated? See the build plan.
+2. City, prayer calculation method and Asr time: chosen by the owner in Settings.
+3. Prayer times: calculated in the app (decision 33).
 4. Who will check the hadith wording and the shairi meanings?
 
 ## Success Criteria

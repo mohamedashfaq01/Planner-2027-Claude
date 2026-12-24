@@ -49,7 +49,7 @@ S.arcade = (c, w, h, o, t) => {
     c.fillStyle = "#d99a35"; P([[-.74, -.66], [-.45, -1.05], [-.2, -1.35], [0, -1.8], [.2, -1.35], [.45, -1.05], [.74, -.66]]); c.fill(); P([[-.6, 1], [.6, 1], [.34, 1.3], [.12, 1.36], [0, 1.72], [-.12, 1.36], [-.34, 1.3]]); c.fill(); c.fillStyle = "#ffe0a0"; P([[-.52, -.74], [-.3, -1.06], [-.1, -1.35], [-.16, -.74]]); c.globalAlpha = .5; c.fill(); c.globalAlpha = 1; c.restore();
     c.restore();
     // light pooling on the floor
-    if (L > .01) { const q = W * .8, gl = c.createRadialGradient(lx, base, 0, lx, base, q); gl.addColorStop(0, `rgba(255,196,100,${.42 * L})`); gl.addColorStop(1, "rgba(255,196,100,0)"); c.fillStyle = gl; c.fillRect(lx - q, base, 2 * q, h - base); }
+    if (L > .01 && !o.glass) { const q = W * .8, gl = c.createRadialGradient(lx, base, 0, lx, base, q); gl.addColorStop(0, `rgba(255,196,100,${.42 * L})`); gl.addColorStop(1, "rgba(255,196,100,0)"); c.fillStyle = gl; c.fillRect(lx - q, base, 2 * q, h - base); }
     x += W + gap;
   }
   if (o.glass) return rects; c.fillStyle = tone(1.9); c.fillRect(0, base, w, Math.max(2, h * .006));

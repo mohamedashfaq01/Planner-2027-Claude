@@ -36,3 +36,7 @@ Newest at the bottom. If a decision changes, add a new row that names the one it
 | 30 | 2026-12-25 | PROPOSED: each habit day is simply done or not done. Would replace partly done habits | Matches the owner's picture; a target can sit in the name, such as "Read 10 pages" |
 | 31 | 2026-12-25 | A restore waits for the owner to confirm the safety file arrived | A browser doesn't tell the app whether a download worked |
 | 32 | 2026-12-25 | No new test cases. The existing ones stay and are run before each commit; new work is checked in the browser | The owner asked for no more test cases |
+| 33 | 2026-12-25 | Prayer times are calculated in the app's own code, on the device | No new technology, works offline, and the location never leaves the device. Compared with a public service in five world cities: within a minute, except one Asr that differed by 2 |
+| 34 | 2026-12-25 | City, method and Asr time are chosen in Settings, with minutes to match a mosque's timetable | Only the owner can choose these; nothing is guessed |
+| 35 | 2026-12-25 | A prayer day runs from Fajr to Fajr | Isha marked after midnight belongs to the evening before |
+| 36 | 2026-12-25 | Each habit shows its percentage for the month so far: days marked out of days passed, from the day it was added | Requested by the owner. Future days don't lower it |

@@ -1,0 +1,97 @@
+// Cities to choose from without internet: [name, latitude, longitude].
+export const CITIES = {
+  "India": [
+    ["Agra", 27.18, 78.01],
+    ["Ahmedabad", 23.02, 72.57],
+    ["Aligarh", 27.88, 78.08],
+    ["Aurangabad", 19.88, 75.34],
+    ["Bengaluru", 12.97, 77.59],
+    ["Bhopal", 23.26, 77.41],
+    ["Chennai", 13.08, 80.27],
+    ["Coimbatore", 11.02, 76.96],
+    ["Delhi", 28.61, 77.21],
+    ["Guwahati", 26.14, 91.74],
+    ["Hyderabad", 17.39, 78.49],
+    ["Indore", 22.72, 75.86],
+    ["Jaipur", 26.91, 75.79],
+    ["Kochi", 9.93, 76.27],
+    ["Kolkata", 22.57, 88.36],
+    ["Kozhikode", 11.26, 75.78],
+    ["Lucknow", 26.85, 80.95],
+    ["Madurai", 9.93, 78.12],
+    ["Mangaluru", 12.91, 74.86],
+    ["Mumbai", 19.08, 72.88],
+    ["Mysuru", 12.3, 76.64],
+    ["Nagpur", 21.15, 79.09],
+    ["Patna", 25.59, 85.14],
+    ["Pune", 18.52, 73.86],
+    ["Srinagar", 34.08, 74.8],
+    ["Surat", 21.17, 72.83],
+    ["Thiruvananthapuram", 8.52, 76.94],
+    ["Tiruchirappalli", 10.79, 78.7],
+    ["Varanasi", 25.32, 82.97],
+    ["Vijayawada", 16.51, 80.65],
+    ["Visakhapatnam", 17.69, 83.22]
+  ],
+  "Pakistan, Bangladesh, Sri Lanka": [
+    ["Colombo", 6.93, 79.86],
+    ["Dhaka", 23.81, 90.41],
+    ["Chattogram", 22.36, 91.78],
+    ["Faisalabad", 31.45, 73.14],
+    ["Islamabad", 33.68, 73.05],
+    ["Karachi", 24.86, 67.0],
+    ["Lahore", 31.52, 74.36],
+    ["Peshawar", 34.01, 71.52]
+  ],
+  "Middle East": [
+    ["Abu Dhabi", 24.45, 54.38],
+    ["Amman", 31.95, 35.93],
+    ["Baghdad", 33.31, 44.36],
+    ["Doha", 25.29, 51.53],
+    ["Dubai", 25.2, 55.27],
+    ["Istanbul", 41.01, 28.98],
+    ["Jeddah", 21.49, 39.19],
+    ["Jerusalem", 31.77, 35.21],
+    ["Kuwait City", 29.38, 47.98],
+    ["Madinah", 24.47, 39.61],
+    ["Makkah", 21.42, 39.83],
+    ["Manama", 26.23, 50.59],
+    ["Muscat", 23.59, 58.41],
+    ["Riyadh", 24.71, 46.68],
+    ["Sharjah", 25.35, 55.42]
+  ],
+  "Africa": [
+    ["Cairo", 30.04, 31.24],
+    ["Cape Town", -33.92, 18.42],
+    ["Casablanca", 33.57, -7.59],
+    ["Johannesburg", -26.2, 28.05],
+    ["Lagos", 6.52, 3.38],
+    ["Nairobi", -1.29, 36.82]
+  ],
+  "Asia Pacific": [
+    ["Auckland", -36.85, 174.76],
+    ["Jakarta", -6.21, 106.85],
+    ["Kuala Lumpur", 3.14, 101.69],
+    ["Melbourne", -37.81, 144.96],
+    ["Singapore", 1.35, 103.82],
+    ["Sydney", -33.87, 151.21],
+    ["Tokyo", 35.68, 139.69]
+  ],
+  "Europe": [
+    ["Amsterdam", 52.37, 4.9],
+    ["Berlin", 52.52, 13.4],
+    ["Birmingham", 52.49, -1.89],
+    ["London", 51.51, -0.13],
+    ["Manchester", 53.48, -2.24],
+    ["Paris", 48.86, 2.35]
+  ],
+  "North America": [
+    ["Chicago", 41.88, -87.63],
+    ["Dallas", 32.78, -96.8],
+    ["Houston", 29.76, -95.37],
+    ["Los Angeles", 34.05, -118.24],
+    ["New York", 40.71, -74.01],
+    ["San Francisco", 37.77, -122.42],
+    ["Toronto", 43.65, -79.38]
+  ]
+};

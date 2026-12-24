@@ -6,6 +6,12 @@ export function localDate(date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+/** The date some days later, or earlier when `days` is negative. */
+export function addDays(date, days) {
+  const [year, month, day] = date.split("-").map(Number);
+  return localDate(new Date(year, month - 1, day + days));
+}
+
 /** Whole days from one local date to another. Clock changes do not affect it. */
 export function daysBetween(from, to) {
   return Math.round((Date.parse(`${to}T00:00Z`) - Date.parse(`${from}T00:00Z`)) / 86_400_000);

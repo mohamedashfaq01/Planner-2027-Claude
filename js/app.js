@@ -4,11 +4,14 @@ import { html } from "./html.js";
 import { icons, star } from "./icons.js";
 import { localDate } from "./rules.js";
 import { startOffline } from "./install.js";
+import { prayerNow } from "./prayer.js";
+import { showTime } from "./views/parts.js";
 import { stopAll } from "./scenes/player.js";
 import { home } from "./views/home.js";
 import { habits } from "./views/habits.js";
 import { settings } from "./views/settings.js";
-import { today, week, goals, year, review } from "./views/soon.js";
+import { today } from "./views/today.js";
+import { week, goals, year, review } from "./views/soon.js";
 
 const TABS = { home, today, week, habits, goals, year, review };
 const VIEWS = { ...TABS, settings };
@@ -35,6 +38,19 @@ function show({ moveFocus = false } = {}) {
     scrollTo(0, 0);
     main.querySelector("h1").focus({ preventScroll: true });
   }
+}
+
+/** The sky and the side menu follow the prayers. */
+function followPrayers() {
+  const { current, next } = prayerNow(store, new Date());
+  document.body.dataset.now = current < 0 ? 3 : current;
+  document.querySelector("#next").innerHTML = html`${next && html`<b>Next prayer</b>${next.name}, ${showTime(next.time)}`}`;
+}
+
+/** Another record changed, or a minute has passed. */
+function refresh() {
+  followPrayers();
+  shown.update?.(main, context);
 }
 
 function notice(text, action, onAction) {
@@ -69,7 +85,7 @@ document.querySelector("#settings-link").innerHTML = html`${icons.settings}Backu
 
 addEventListener("hashchange", () => show({ moveFocus: true }));
 addEventListener("storage", event => store.refresh(event.key));
-store.subscribe(() => shown.update?.(main, context));
+store.subscribe(refresh);
 function checkDay() {
   const today = localDate(new Date());
   if (document.hidden || shownDate === today || main.querySelector("dialog[open]")) return;
@@ -77,11 +93,16 @@ function checkDay() {
   else show();
   shownDate = today;
 }
-document.addEventListener("visibilitychange", checkDay);
-setInterval(checkDay, 60_000);
+function checkTime() {
+  checkDay();
+  if (!document.hidden) refresh();
+}
+document.addEventListener("visibilitychange", checkTime);
+setInterval(checkTime, 30_000);
 
 if (store.blocked) notice("This browser is blocking storage, so nothing can be saved here. Turn off private browsing or allow site data, then reload.");
 if (store.damaged().length) notice("Some saved information couldn't be read. It has been kept safely, and the rest of your planner is fine.", "See details", () => { location.hash = "settings"; });
 
+followPrayers();
 show();
 startOffline(apply => notice("An update is ready.", "Update now", apply)).catch(error => console.warn("Offline use is not available", error));

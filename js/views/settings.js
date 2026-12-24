@@ -1,5 +1,6 @@
 import { html } from "../html.js";
 import { BackupError, buildBackup, countItems, readBackup } from "../backup.js";
+import { mountPrayerSettings, prayerSettings, updatePrayerSettings } from "./prayer-settings.js";
 import { StoreError } from "../store.js";
 import { localDate } from "../rules.js";
 import { canInstall, canWorkOffline, install, isInstalled, offlineReady } from "../install.js";
@@ -17,6 +18,7 @@ export const settings = {
     return html`
       <header class="head"><h1 tabindex="-1">Backup and settings</h1></header>
       <div class="grid">
+        ${prayerSettings(store)}
         <section class="glass wide stack">
           <h2>Backup</h2>
           <p>Your planner is saved only on this device. A backup file lets you bring it back, or move it to another device.</p>
@@ -46,7 +48,9 @@ export const settings = {
       </dialog>`;
   },
 
-  mount(root, { store, today }) {
+  mount(root, context) {
+    const { store } = context;
+    mountPrayerSettings(root, context);
     const find = name => root.querySelector(`[data-${name}]`), dialog = root.querySelector("dialog"), file = find("file");
     const say = text => { find("status").textContent = text; };
     let chosen = null, mustSave = false;
@@ -120,7 +124,9 @@ export const settings = {
     offlineReady().then(() => { offline.textContent = "Works without internet"; });
   },
 
-  update(root, { store }) {
+  update(root, context) {
+    const { store } = context;
+    updatePrayerSettings(root, context);
     root.querySelector("[data-count]").textContent = `${items(countItems(store.snapshot()))} saved`;
     root.querySelector("[data-last]").textContent = lastBackup(store.get("settings", "backup")?.savedOn);
   }

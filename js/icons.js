@@ -16,5 +16,8 @@ export const icons = {
   settings: icon(html`<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>`),
   previous: icon(html`<path d="M14.5 5.5L8 12l6.5 6.5"/>`),
   next: icon(html`<path d="M9.5 5.5L16 12l-6.5 6.5"/>`),
+  more: icon(html`<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>`),
   plus: icon(html`<path d="M12 5v14M5 12h14"/>`)
 };
+
+export const lantern = html`<svg class="lantern" viewBox="0 0 40 60" aria-hidden="true"><path d="M20 1v5M20 6a2.6 2.6 0 1 0 .01 0M10.5 21c0-5 6.5-5.5 9.5-10 3 4.5 9.5 5 9.5 10zM9 21h22M10.5 21L6.5 35l5 13h17l5-13-4-14M11 48h18M15 48c.5 4 3 5 5 8 2-3 4.5-4 5-8"/><path class="pane" d="M14.5 44V31c0-3.5 3.5-4.5 5.5-7.5 2 3 5.5 4 5.5 7.5v13z"/><path class="flame" d="M20 30.5c3.6 4 4 6 4 7.5a4 4 0 0 1-8 0c0-1.5.4-3.5 4-7.5z"/></svg>`;

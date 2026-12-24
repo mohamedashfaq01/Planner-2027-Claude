@@ -2,9 +2,11 @@
 // `npm run stamp` fills in VERSION and FILES. Run it after changing any app file:
 // a new VERSION is how devices notice an update.
 
-const VERSION = "f83e1e8696b7";
+const VERSION = "6a6e71c56b20";
 const FILES = [
+  "fonts/amiri-quran.woff2",
   "fonts/hanken-grotesk.woff2",
+  "fonts/noto-nastaliq-urdu.woff2",
   "fonts/reem-kufi.woff2",
   "icons/icon-180.png",
   "icons/icon-192.png",
@@ -14,10 +16,13 @@ const FILES = [
   "./",
   "js/app.js",
   "js/backup.js",
+  "js/cities.js",
   "js/habits.js",
   "js/html.js",
   "js/icons.js",
   "js/install.js",
+  "js/prayer.js",
+  "js/quotes.js",
   "js/rules.js",
   "js/scenes/arches.js",
   "js/scenes/habits.js",
@@ -26,10 +31,14 @@ const FILES = [
   "js/scenes/registry.js",
   "js/scenes/year.js",
   "js/store.js",
+  "js/tasks.js",
   "js/views/habits.js",
   "js/views/home.js",
+  "js/views/parts.js",
+  "js/views/prayer-settings.js",
   "js/views/settings.js",
   "js/views/soon.js",
+  "js/views/today.js",
   "manifest.webmanifest",
   "styles.css"
 ];
